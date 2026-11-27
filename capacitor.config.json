@@ -1,0 +1,9 @@
+{
+  "appId": "com.thelastdead.two",
+  "appName": "The Last Dead 2",
+  "webDir": "dist",
+  "backgroundColor": "#000000",
+  "android": {
+    "allowMixedContent": false
+  }
+}
