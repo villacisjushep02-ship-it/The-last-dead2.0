@@ -6,15 +6,31 @@
   <meta name="theme-color" content="#000000" />
   <title>The Last Dead 2</title>
   <style>
-    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; touch-action: none; }
-    canvas { display: block; width: 100%; height: 100%; }
-    #hud { position: fixed; inset: 0; pointer-events: none; font-family: system-ui, sans-serif; color: #cfd6d2; }
-    #title { position: absolute; top: 14px; left: 16px; font-size: 12px; letter-spacing: .25em; opacity: .55; text-transform: uppercase; }
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+    #app, canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+    #hud { position: fixed; inset: 0; pointer-events: none; font-family: system-ui, sans-serif; color: #dfe6e2; }
+    #joy { display: none; position: absolute; width: 140px; height: 140px; border-radius: 50%; border: 2px solid rgba(255,255,255,.25); background: rgba(255,255,255,.05); }
+    #knob { position: absolute; left: 45px; top: 45px; width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,.4); }
+    .btn { pointer-events: auto; position: absolute; width: 58px; height: 58px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35);
+           background: rgba(0,0,0,.35); color: #fff; font-size: 11px; letter-spacing: .05em; display: flex; align-items: center; justify-content: center; text-transform: uppercase; }
+    .btn.on { background: rgba(255,255,255,.35); }
+    #b-light { right: calc(24px + env(safe-area-inset-right)); bottom: 120px; }
+    #b-shoulder { right: calc(96px + env(safe-area-inset-right)); bottom: 70px; }
+    #b-run { right: calc(24px + env(safe-area-inset-right)); bottom: 40px; }
+    #loading { position: fixed; inset: 0; background: #000; display: flex; align-items: center; justify-content: center; color: #8a948f; font: 13px system-ui; letter-spacing: .3em; text-transform: uppercase; }
+    #title { position: absolute; top: 12px; left: 16px; font-size: 11px; letter-spacing: .25em; opacity: .4; text-transform: uppercase; }
   </style>
 </head>
 <body>
   <div id="app"></div>
-  <div id="hud"><div id="title">The Last Dead 2 · build base</div></div>
+  <div id="hud">
+    <div id="title">The Last Dead 2</div>
+    <div id="joy"><div id="knob"></div></div>
+    <div class="btn" id="b-light">Luz</div>
+    <div class="btn" id="b-shoulder">Lado</div>
+    <div class="btn" id="b-run">Correr</div>
+  </div>
+  <div id="loading">Cargando</div>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

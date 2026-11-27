@@ -33,6 +33,9 @@ jobs:
         run: |
           if [ ! -d android ]; then npx cap add android; fi
           npx cap sync android
+          # Pantalla completa, horizontal, sin barras
+          cp tools/android/MainActivity.java android/app/src/main/java/com/thelastdead/two/MainActivity.java
+          sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
 
       - name: Compilar APK
         working-directory: android
