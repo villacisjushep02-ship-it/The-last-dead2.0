@@ -1,0 +1,158 @@
+{
+  "textures": {
+    "ground": {
+      "id": "forest_ground_04",
+      "diff": "assets/textures/ground/diff.jpg",
+      "nor": "assets/textures/ground/nor.jpg",
+      "rough": "assets/textures/ground/rough.jpg",
+      "ao": "assets/textures/ground/ao.jpg",
+      "disp": "assets/textures/ground/disp.jpg",
+      "arm": "assets/textures/ground/arm.jpg"
+    },
+    "grass": {
+      "id": "aerial_grass_rock",
+      "diff": "assets/textures/grass/diff.jpg",
+      "nor": "assets/textures/grass/nor.jpg",
+      "rough": "assets/textures/grass/rough.jpg",
+      "ao": "assets/textures/grass/ao.jpg",
+      "disp": "assets/textures/grass/disp.jpg",
+      "arm": "assets/textures/grass/arm.jpg"
+    },
+    "bark": {
+      "id": "bark_bluegum",
+      "diff": "assets/textures/bark/diff.jpg",
+      "nor": "assets/textures/bark/nor.jpg",
+      "rough": "assets/textures/bark/rough.jpg",
+      "ao": "assets/textures/bark/ao.jpg",
+      "disp": "assets/textures/bark/disp.jpg",
+      "arm": "assets/textures/bark/arm.jpg"
+    },
+    "wood": {
+      "id": "distressed_painted_planks",
+      "diff": "assets/textures/wood/diff.jpg",
+      "nor": "assets/textures/wood/nor.jpg",
+      "rough": "assets/textures/wood/rough.jpg",
+      "ao": "assets/textures/wood/ao.jpg",
+      "disp": "assets/textures/wood/disp.jpg",
+      "arm": "assets/textures/wood/arm.jpg"
+    },
+    "rock": {
+      "id": "aerial_ground_rock",
+      "diff": "assets/textures/rock/diff.jpg",
+      "nor": "assets/textures/rock/nor.jpg",
+      "rough": "assets/textures/rock/rough.jpg",
+      "ao": "assets/textures/rock/ao.jpg",
+      "disp": "assets/textures/rock/disp.jpg",
+      "arm": "assets/textures/rock/arm.jpg"
+    },
+    "concrete": {
+      "id": "anti_slip_concrete",
+      "diff": "assets/textures/concrete/diff.jpg",
+      "nor": "assets/textures/concrete/nor.jpg",
+      "rough": "assets/textures/concrete/rough.jpg",
+      "ao": "assets/textures/concrete/ao.jpg",
+      "disp": "assets/textures/concrete/disp.jpg",
+      "arm": "assets/textures/concrete/arm.jpg"
+    },
+    "plaster": {
+      "id": "asphalt_floor",
+      "diff": "assets/textures/plaster/diff.jpg",
+      "nor": "assets/textures/plaster/nor.jpg",
+      "rough": "assets/textures/plaster/rough.jpg",
+      "ao": "assets/textures/plaster/ao.jpg",
+      "disp": "assets/textures/plaster/disp.jpg",
+      "arm": "assets/textures/plaster/arm.jpg"
+    },
+    "metal": {
+      "id": "corrugated_iron",
+      "diff": "assets/textures/metal/diff.jpg",
+      "nor": "assets/textures/metal/nor.jpg",
+      "rough": "assets/textures/metal/rough.jpg",
+      "ao": "assets/textures/metal/ao.jpg",
+      "disp": "assets/textures/metal/disp.jpg",
+      "arm": "assets/textures/metal/arm.jpg"
+    }
+  },
+  "models": {
+    "tree": {
+      "id": "bark_debris_01",
+      "file": "assets/models/tree/bark_debris_01.gltf"
+    },
+    "deadtree": {
+      "id": "dead_quiver_trunk",
+      "file": "assets/models/deadtree/dead_quiver_trunk.gltf"
+    },
+    "rock": {
+      "id": "boulder_01",
+      "file": "assets/models/rock/boulder_01.gltf"
+    },
+    "barrel": {
+      "id": "Barrel_01",
+      "file": "assets/models/barrel/Barrel_01.gltf"
+    },
+    "crate": {
+      "id": "CheeseBox_01",
+      "file": "assets/models/crate/CheeseBox_01.gltf"
+    },
+    "chair": {
+      "id": "ArmChair_01",
+      "file": "assets/models/chair/ArmChair_01.gltf"
+    },
+    "table": {
+      "id": "ClassicConsole_01",
+      "file": "assets/models/table/ClassicConsole_01.gltf"
+    },
+    "lamp": {
+      "id": "Lantern_01",
+      "file": "assets/models/lamp/Lantern_01.gltf"
+    },
+    "door": {
+      "id": "anthurium_botany_01",
+      "file": "assets/models/door/anthurium_botany_01.gltf"
+    },
+    "car": {
+      "id": "CoffeeCart_01",
+      "file": "assets/models/car/CoffeeCart_01.gltf"
+    }
+  },
+  "hdris": {
+    "night": {
+      "id": "blaubeuren_church_square",
+      "file": "assets/hdri/night.hdr"
+    },
+    "dusk": {
+      "id": "aarfontein_dusk",
+      "file": "assets/hdri/dusk.hdr"
+    }
+  },
+  "characters": {
+    "Soldier.glb": "assets/characters/Soldier.glb",
+    "Xbot.glb": "assets/characters/Xbot.glb",
+    "Michelle.glb": "assets/characters/Michelle.glb"
+  },
+  "log": [
+    "textura ground => forest_ground_04 diff,nor,rough,ao,disp,arm",
+    "textura grass => aerial_grass_rock diff,nor,rough,ao,disp,arm",
+    "textura bark => bark_bluegum diff,nor,rough,ao,disp,arm",
+    "textura wood => distressed_painted_planks diff,nor,rough,ao,disp,arm",
+    "textura rock => aerial_ground_rock diff,nor,rough,ao,disp,arm",
+    "textura concrete => anti_slip_concrete diff,nor,rough,ao,disp,arm",
+    "textura plaster => asphalt_floor diff,nor,rough,ao,disp,arm",
+    "textura metal => corrugated_iron diff,nor,rough,ao,disp,arm",
+    "modelo tree => bark_debris_01",
+    "modelo deadtree => dead_quiver_trunk",
+    "modelo rock => boulder_01",
+    "modelo barrel => Barrel_01",
+    "modelo crate => CheeseBox_01",
+    "modelo chair => ArmChair_01",
+    "modelo table => ClassicConsole_01",
+    "modelo lamp => Lantern_01",
+    "modelo door => anthurium_botany_01",
+    "modelo car => CoffeeCart_01",
+    "hdri night => blaubeuren_church_square",
+    "hdri dusk => aarfontein_dusk",
+    "personaje Soldier.glb",
+    "personaje Xbot.glb",
+    "personaje Michelle.glb"
+  ]
+}
