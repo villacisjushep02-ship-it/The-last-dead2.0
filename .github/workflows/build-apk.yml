@@ -46,6 +46,17 @@ jobs:
           name: the-last-dead-2-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
 
+      - name: Publicar APK en Release (enlace directo)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk the-last-dead-2.apk
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest the-last-dead-2.apk \
+            --title "Última versión" \
+            --notes "Compilación del commit ${GITHUB_SHA::7}" \
+            --target "$GITHUB_SHA"
+
   screenshots:
     runs-on: ubuntu-latest
     steps:
