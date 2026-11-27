@@ -307,7 +307,7 @@ function frame() {
   if (lantern) lantern.intensity = 10 + Math.sin(t * 11) * 0.8 + Math.sin(t * 29) * 0.5;
 
   renderer.render(scene, camera);
-  if (ready && ++frames === 6) window.__ready = true;
+  if (ready && ++frames === 6) { window.__ready = true; if (SHOT) return; }
   requestAnimationFrame(frame);
 }
 
