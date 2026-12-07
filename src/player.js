@@ -8,11 +8,11 @@ const _q = new THREE.Quaternion();
 // En este esqueleto el X local de espina/piernas es el X del mundo invertido (medido del GLB):
 // inclinar el torso hacia adelante = X local negativo; flexionar cadera = positivo; rodilla = negativo.
 const CROUCH = {
-  Spine: -0.16, Spine1: -0.16, Spine2: -0.14,
-  Neck: 0.16, Head: 0.14,
-  LeftUpLeg: 0.85, RightUpLeg: 0.85,
-  LeftLeg: -1.35, RightLeg: -1.35,
-  LeftFoot: 0.5, RightFoot: 0.5
+  Spine: -0.2, Spine1: -0.2, Spine2: -0.16,
+  Neck: 0.22, Head: 0.2,
+  LeftUpLeg: 1.0, RightUpLeg: 1.0,
+  LeftLeg: -1.7, RightLeg: -1.7,
+  LeftFoot: 0.7, RightFoot: 0.7
 };
 
 export class Player {
@@ -28,7 +28,7 @@ export class Player {
     model.traverse((o) => {
       if (o.isMesh) {
         o.castShadow = true; o.frustumCulled = false;
-        if (o.material) { o.material.envMapIntensity = 0.8; }
+        if (o.material) { o.material.envMapIntensity = 0.8; if (o.material.color) o.material.color.setRGB(0.34, 0.36, 0.3); }
       }
     });
     this.group.add(model);
@@ -57,7 +57,7 @@ export class Player {
     this.mixer.update(dt);
     const c = this.crouch;
     if (c > 0.002) {
-      if (this.hips) this.hips.position.z -= this.hipsRest * 0.19 * c;
+      if (this.hips) this.hips.position.z -= this.hipsRest * 0.28 * c;
       for (const [b, a] of this.offs) b.quaternion.multiply(_q.setFromAxisAngle(AX, a * c));
     }
   }

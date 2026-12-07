@@ -71,7 +71,7 @@ export function pine(lod, seed = 1) {
     const r = (2.0 - t * 1.5) * (lod === 0 ? 1 : 1.12);
     const h = (1.55 - t * 0.45) * (lod === 0 ? 1 : 1.35);
     const shade = 0.55 + t * 0.55;
-    parts.push(skirt(y0, r, h, N, rnd, shade, [0.2, 0.34, 0.17]));
+    parts.push(skirt(y0, r, h, N, rnd, shade, [0.25, 0.31, 0.17]));
   }
   return mergeGeometries(parts);
 }
@@ -89,11 +89,11 @@ export function rock(seed = 1) {
   const ox = rnd() * 10, oy = rnd() * 10, oz = rnd() * 10, v = new THREE.Vector3();
   for (let i = 0; i < n; i++) {
     v.fromBufferAttribute(p, i).normalize();
-    const d = 1 + 0.22 * nz(v.x * 1.7 + ox, v.y * 1.7 + oy, v.z * 1.7 + oz) + 0.09 * nz(v.x * 4.3 + oz, v.y * 4.3 + ox, v.z * 4.3 + oy);
+    const d = 1 + 0.3 * nz(v.x * 1.7 + ox, v.y * 1.7 + oy, v.z * 1.7 + oz) + 0.14 * nz(v.x * 4.3 + oz, v.y * 4.3 + ox, v.z * 4.3 + oy) + 0.05 * nz(v.x * 9.1 + oy, v.y * 9.1 + oz, v.z * 9.1 + ox);
     let x = v.x * d, y = v.y * d * 0.72, z = v.z * d * 0.92;
     if (y < -0.32) y = -0.32 + (y + 0.32) * 0.15;
     p.setXYZ(i, x, y, z);
-    const k = 0.55 + 0.45 * Math.min(1, Math.max(0, (y + 0.4) / 1.2));
+    const k = 0.85 + 0.4 * Math.min(1, Math.max(0, (y + 0.4) / 1.2));
     col[i * 3] = k * 0.95; col[i * 3 + 1] = k * 0.95; col[i * 3 + 2] = k;
     uv[i * 2] = x * 0.7 + z * 0.35; uv[i * 2 + 1] = y * 0.7 + z * 0.35;
   }
@@ -137,17 +137,17 @@ export function grassTuft(seed = 1) {
   for (let b = 0; b < 7; b++) {
     const a = rnd() * 6.28, off = rnd() * 0.16;
     const cx = Math.cos(a) * off, cz = Math.sin(a) * off;
-    const h = 0.4 + rnd() * 0.5, w = 0.03 + rnd() * 0.02;
+    const h = 0.28 + rnd() * 0.34, w = 0.016 + rnd() * 0.012;
     const la = rnd() * 6.28, lean = 0.12 + rnd() * 0.22;
     const lx = Math.cos(la) * lean, lz = Math.sin(la) * lean;
     const sx = Math.cos(a + 1.57), sz = Math.sin(a + 1.57);
     const v = 0.8 + rnd() * 0.4;
     const P = [
-      [cx - sx * w, 0, cz - sz * w, 0.07, 0.11, 0.05],
-      [cx + sx * w, 0, cz + sz * w, 0.07, 0.11, 0.05],
+      [cx - sx * w, 0, cz - sz * w, 0.05, 0.08, 0.04],
+      [cx + sx * w, 0, cz + sz * w, 0.05, 0.08, 0.04],
       [cx + sx * w * 0.7 + lx * h * 0.35, h * 0.55, cz + sz * w * 0.7 + lz * h * 0.35, 0.17, 0.23, 0.08],
       [cx - sx * w * 0.7 + lx * h * 0.35, h * 0.55, cz - sz * w * 0.7 + lz * h * 0.35, 0.17, 0.23, 0.08],
-      [cx + lx * h, h, cz + lz * h, 0.42, 0.45, 0.18]
+      [cx + lx * h, h, cz + lz * h, 0.30, 0.37, 0.14]
     ];
     for (const q of P) { pos.push(q[0], q[1], q[2]); col.push(q[3] * v, q[4] * v, q[5] * v); }
     idx.push(base, base + 1, base + 2, base, base + 2, base + 3, base + 3, base + 2, base + 4);
@@ -164,9 +164,9 @@ export function grassTuft(seed = 1) {
 }
 
 // Inyecta balanceo por viento (y normales sin voltear) en un material Lambert instanciado
-export function addSway(mat, timeUniform, amp, flatNormals = false) {
+export function addSway(mat, timeUniform, amp, flatNormals = false, nearFade = false) {
   // three.js cachea programas por el texto de onBeforeCompile; la amplitud va en la clave para no mezclar materiales
-  mat.customProgramCacheKey = () => `sway-${amp}-${flatNormals}`;
+  mat.customProgramCacheKey = () => `sway-${amp}-${flatNormals}-${nearFade}`;
   mat.onBeforeCompile = (sh) => {
     sh.uniforms.uTime = timeUniform;
     sh.vertexShader = sh.vertexShader
@@ -181,6 +181,11 @@ export function addSway(mat, timeUniform, amp, flatNormals = false) {
         float bend = position.y * position.y;
         transformed.x += sin( uTime * 1.7 + ph ) * bend * ${amp.toFixed(4)};
         transformed.z += cos( uTime * 1.3 + ph * 1.3 ) * bend * ${(amp * 0.65).toFixed(4)};
+        ${nearFade ? `
+        #ifdef USE_INSTANCING
+          float cd = distance( ( modelMatrix * instanceMatrix * vec4( 0.0, 0.0, 0.0, 1.0 ) ).xyz, cameraPosition );
+          transformed.y *= smoothstep( 1.0, 3.2, cd );
+        #endif` : ''}
       `);
     if (flatNormals) {
       sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>',

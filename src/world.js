@@ -16,16 +16,18 @@ const C = (h) => new THREE.Color(h);
 // [atardecer dorado, noche]
 const PAL = {
   sun: [C(0xffb067), C(0x7f93d6)],
-  hemiS: [C(0x8aa6b8), C(0x24344f)],
-  hemiG: [C(0x4a3b26), C(0x0e0b09)],
+  hemiS: [C(0x7d98a6), C(0x24344f)],
+  hemiG: [C(0x2c2a1c), C(0x0e0b09)],
   horizon: [C(0xd2a67a), C(0x0d1621)],
   zenith: [C(0x56768f), C(0x04080f)]
 };
 
 const SKY_VS = `varying vec3 vDir;
 void main(){ vDir = position; gl_Position = (projectionMatrix * modelViewMatrix * vec4(position,1.0)).xyww; }`;
-const SKY_FS = `uniform vec3 uHorizon; uniform vec3 uZenith; uniform vec3 uSun; uniform vec3 uSunCol; uniform float uNight;
+const SKY_FS = `uniform vec3 uHorizon; uniform vec3 uZenith; uniform vec3 uSun; uniform vec3 uSunCol; uniform float uNight; uniform float uT;
 varying vec3 vDir;
+float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
+float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(h2(i),h2(i+vec2(1,0)),f.x), mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x), f.y); }
 float hash(vec3 p){ p = fract(p*0.3183099+0.1); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
 void main(){
   vec3 d = normalize(vDir);
@@ -33,7 +35,12 @@ void main(){
   vec3 col = mix(uHorizon, uZenith, pow(clamp(h,0.0,1.0),0.5));
   float s = max(dot(d, normalize(uSun)),0.0);
   col += uSunCol * (pow(s,6.0)*0.35 + pow(s,48.0)*0.9 + pow(s,600.0)*3.0);
-  float st = step(0.9965, hash(floor(d*220.0))) * smoothstep(0.1,0.5,h) * uNight;
+  vec2 cuv = d.xz / (h + 0.18) * 1.1 + vec2(uT * 0.004, 0.0);
+  float cl = vn(cuv * 1.6) * 0.55 + vn(cuv * 3.4) * 0.3 + vn(cuv * 7.0) * 0.15;
+  cl = smoothstep(0.48, 0.82, cl) * smoothstep(0.02, 0.3, h);
+  vec3 ccol = mix(uHorizon, uZenith, 0.4) * 0.95 + uSunCol * (0.35 * pow(s, 3.0));
+  col = mix(col, ccol, cl * 0.55);
+  float st = step(0.9987, hash(floor(d*400.0))) * smoothstep(0.1,0.5,h) * uNight;
   col += vec3(st);
   if (h < 0.0) col = mix(col, uHorizon*0.9, clamp(-h*8.0,0.0,1.0));
   gl_FragColor = vec4(col,1.0);
@@ -68,7 +75,7 @@ export async function createWorld({ scene, renderer, camera, A, tier, shot = fal
     vertexShader: SKY_VS, fragmentShader: SKY_FS, side: THREE.BackSide, depthWrite: false,
     uniforms: {
       uHorizon: { value: new THREE.Color() }, uZenith: { value: new THREE.Color() },
-      uSun: { value: new THREE.Vector3(0.6, 0.3, -0.7) }, uSunCol: { value: new THREE.Color() }, uNight: { value: 0 }
+      uSun: { value: new THREE.Vector3(0.6, 0.3, -0.7) }, uSunCol: { value: new THREE.Color() }, uNight: { value: 0 }, uT: { value: 0 }
     }
   });
   const sky = new THREE.Mesh(new THREE.SphereGeometry(100, 20, 10), skyMat);
@@ -103,11 +110,11 @@ export async function createWorld({ scene, renderer, camera, A, tier, shot = fal
     sun.intensity = THREE.MathUtils.lerp(3.4, 1.1, phase);
     hemi.color.copy(PAL.hemiS[0]).lerp(PAL.hemiS[1], phase);
     hemi.groundColor.copy(PAL.hemiG[0]).lerp(PAL.hemiG[1], phase);
-    hemi.intensity = THREE.MathUtils.lerp(1.15, 0.55, phase);
+    hemi.intensity = THREE.MathUtils.lerp(0.9, 0.5, phase);
     scene.fog.color.copy(u.uHorizon.value).multiplyScalar(0.88);
     scene.fog.density = THREE.MathUtils.lerp(0.021, 0.034, phase);
     renderer.setClearColor(scene.fog.color);
-    renderer.toneMappingExposure = THREE.MathUtils.lerp(1.05, 1.3, phase);
+    renderer.toneMappingExposure = THREE.MathUtils.lerp(0.95, 1.3, phase);
   }
   setPhase(shot ? 0.25 : 0);
 
@@ -181,7 +188,7 @@ export async function createWorld({ scene, renderer, camera, A, tier, shot = fal
   }
 
   // ---------------- Rocas, árboles secos, troncos ----------------
-  const rockMat = new THREE.MeshLambertMaterial({ map: tex('textures/rock/diff.jpg', 1), vertexColors: true });
+  const rockMat = new THREE.MeshLambertMaterial({ map: tex('textures/rock/diff.jpg', 1), vertexColors: true, color: 0xcfc8c0 });
   const barkTex = tex('textures/bark/diff.jpg', 1);
   const barkMat = new THREE.MeshLambertMaterial({ map: barkTex, vertexColors: true });
   function scatter(geo, mat, n, rMin, rMax, sMin, sMax, colR, opts = {}) {
@@ -226,21 +233,21 @@ export async function createWorld({ scene, renderer, camera, A, tier, shot = fal
   // ---------------- Pasto ----------------
   const grass = [];
   if (cfg.grass > 0) {
-    const gmat = addSway(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), timeU, 0.35, true);
+    const gmat = addSway(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), timeU, 0.35, true, true);
     const tuft = grassTuft(9), HALF = 66, n = Math.round(HALF * 2 / GCHUNK);
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), s = new THREE.Vector3(), col = new THREE.Color();
     for (let ix = 0; ix < n; ix++) for (let iz = 0; iz < n; iz++) {
-      const x0 = -HALF + ix * GCHUNK, z0 = -HALF + iz * GCHUNK, N = 130;
+      const x0 = -HALF + ix * GCHUNK, z0 = -HALF + iz * GCHUNK, N = 170;
       const mesh = new THREE.InstancedMesh(tuft, gmat, N);
       let k = 0;
       for (let i = 0; i < N; i++) {
         const x = x0 + rnd() * GCHUNK, z = z0 + rnd() * GCHUNK;
         if (Math.abs(x - HOUSE.x) < HOUSE.hw + 0.8 && Math.abs(z - HOUSE.z) < HOUSE.hd + 0.8) continue;
-        const sc = 0.7 + rnd() * 0.9;
+        const sc = 0.6 + rnd() * 0.6;
         p.set(x, groundH(x, z), z); s.set(sc, sc * (0.8 + rnd() * 0.7), sc);
         q.setFromEuler(e.set(0, rnd() * 6.28, 0)); m.compose(p, q, s);
         mesh.setMatrixAt(k, m);
-        const v = 0.75 + rnd() * 0.5; col.setRGB(v, v * (0.95 + rnd() * 0.1), v * 0.9); mesh.setColorAt(k, col);
+        const v = 0.7 + rnd() * 0.5, dry = rnd() < 0.28; if (dry) col.setRGB(v * 1.35, v * 1.05, v * 0.55); else col.setRGB(v * 0.95, v, v * 0.85); mesh.setColorAt(k, col);
         k++;
       }
       mesh.count = k; mesh.computeBoundingSphere(); mesh.receiveShadow = true; mesh.visible = false;
@@ -269,15 +276,28 @@ export async function createWorld({ scene, renderer, camera, A, tier, shot = fal
     dark.push(roof);
     box(0.7, 2.4, 0.7, 2.2, 4.5, -1.0, dark);
     box(1.1, 2.1, 0.12, 0, 1.05, hd + 0.04, dark);
-    for (const sx of [-2, 2]) { box(1.15, 1.15, 0.1, sx, 1.9, hd + 0.02, dark); box(0.82, 0.82, 0.12, sx, 1.9, hd + 0.06, glow); }
+    for (const sx of [-2, 2]) {
+      box(1.15, 1.15, 0.1, sx, 1.9, hd + 0.02, dark); box(0.82, 0.82, 0.12, sx, 1.9, hd + 0.06, glow);
+      box(0.06, 0.86, 0.15, sx, 1.9, hd + 0.1, dark); box(0.86, 0.06, 0.15, sx, 1.9, hd + 0.1, dark);
+      box(1.35, 0.1, 0.25, sx, 1.28, hd + 0.1, dark);
+    }
+    for (const sx of [-1.7, -0.85, 0, 0.85, 1.7]) box(0.07, 0.8, 0.07, sx, 0.65, hd + 1.65, dark);
+    box(3.5, 0.08, 0.1, 0, 1.05, hd + 1.65, dark);
+    box(1.3, 0.2, 0.7, 0, 0.1, hd + 1.9, wood);
     box(0.1, 1.15, 1.15, hw + 0.02, 1.9, 0, dark); box(0.12, 0.82, 0.82, hw + 0.06, 1.9, 0, glow);
+    const dirt = (g) => {
+      const p = g.attributes.position, c = new Float32Array(p.count * 3);
+      for (let i = 0; i < p.count; i++) { const k = 0.5 + 0.5 * Math.min(1, Math.max(0, p.getY(i) / 3.2)); c[i * 3] = k; c[i * 3 + 1] = k; c[i * 3 + 2] = k; }
+      g.setAttribute('color', new THREE.BufferAttribute(c, 3));
+    };
+    wood.forEach(dirt); dark.forEach(dirt);
     const mk = (list, mat) => {
       const mesh = new THREE.Mesh(mergeGeometries(list), mat);
       mesh.castShadow = mesh.receiveShadow = true; mesh.position.set(HOUSE.x, 0, HOUSE.z); scene.add(mesh); return mesh;
     };
-    mk(wood, new THREE.MeshLambertMaterial({ map: tex('textures/wood/diff.jpg', 1), color: 0x8f867d }));
-    mk(dark, new THREE.MeshLambertMaterial({ color: 0x241c16 }));
-    const gm = mk(glow, new THREE.MeshBasicMaterial({ color: 0xffa24d })); gm.castShadow = false;
+    mk(wood, new THREE.MeshLambertMaterial({ map: tex('textures/wood/diff.jpg', 1), color: 0x8f867d, vertexColors: true }));
+    mk(dark, new THREE.MeshLambertMaterial({ color: 0x2c231b, vertexColors: true }));
+    const gm = mk(glow, new THREE.MeshBasicMaterial({ color: 0xe8934a })); gm.castShadow = false;
     for (const [x, y, z] of [[-2, 1.9, hd + 0.7], [2, 1.9, hd + 0.7], [hw + 0.7, 1.9, 0]]) {
       const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff9a3c, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.8 }));
       s.scale.set(4.2, 4.2, 1); s.position.set(HOUSE.x + x, y, HOUSE.z + z); scene.add(s); glows.push(s);
@@ -309,7 +329,7 @@ export async function createWorld({ scene, renderer, camera, A, tier, shot = fal
   const right = new THREE.Vector3(), up = new THREE.Vector3(), tgt = new THREE.Vector3();
   let frame = 5; // la primera llamada ya actualiza visibilidad de celdas
   function update(dt, t, player, flashOn, flashDir) {
-    timeU.value = t; frame++;
+    timeU.value = t; skyMat.uniforms.uT.value = t; frame++;
     sky.position.copy(camera.position);
 
     // sombras estables: el centro de la cámara de luz salta de texel en texel

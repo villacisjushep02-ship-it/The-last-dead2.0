@@ -17,7 +17,7 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 $('app').appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.15, 160);
+const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.15, 160);
 
 // ---------- Calidad ----------
 const MODES = ['auto', 'low', 'mid', 'high'];
@@ -43,7 +43,7 @@ modeBtn.addEventListener('click', () => {
 
 // ---------- Estado ----------
 const player = new Player();
-let yaw = 0, pitch = 0.1, shoulder = 1, flashOn = true, runHold = false, crouchOn = false;
+let yaw = 0, pitch = 0.16, shoulder = 1, flashOn = true, runHold = false, crouchOn = false;
 const input = { jx: 0, jy: 0, key: { w: 0, a: 0, s: 0, d: 0 } };
 
 // ---------- Controles táctiles ----------
@@ -153,7 +153,7 @@ function frame(now) {
   f3.set(-Math.sin(yaw) * cp, sp, -Math.cos(yaw) * cp);
   camH += ((crouchOn ? 1.15 : 1.55) - camH) * Math.min(1, dt * 6);
   head.set(pp.x, pp.y + camH, pp.z);
-  camPos.copy(head).addScaledVector(f3, -2.7).addScaledVector(right, shoulder * 0.75);
+  camPos.copy(head).addScaledVector(f3, -3.0).addScaledVector(right, shoulder * 0.8);
   camPos.y = Math.max(groundH(camPos.x, camPos.z) + 0.3, camPos.y);
   look.copy(head).addScaledVector(f3, 6).addScaledVector(right, shoulder * 0.75);
   if (SHOT) camera.position.copy(camPos); else camera.position.lerp(camPos, Math.min(1, dt * 12));
@@ -194,7 +194,7 @@ document.addEventListener('visibilitychange', () => {
   scene.add(player.group);
   player.group.position.set(0, 0, 8); player.group.rotation.y = Math.PI;
   if (SHOT) {
-    yaw = parseFloat(params.get('yaw') ?? '0'); pitch = parseFloat(params.get('pitch') ?? '0.1');
+    yaw = parseFloat(params.get('yaw') ?? '0'); pitch = parseFloat(params.get('pitch') ?? '0.16');
     player.group.position.set(parseFloat(params.get('px') ?? '0'), 0, parseFloat(params.get('pz') ?? '8'));
     player.group.position.y = groundH(player.group.position.x, player.group.position.z);
     flashOn = params.get('light') !== '0';
