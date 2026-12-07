@@ -1,205 +1,57 @@
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
+import { createWorld, HOUSE, groundH } from './world.js';
+import { Player } from './player.js';
+import { TIERS, detectTier, Adaptive } from './quality.js';
 
 const params = new URLSearchParams(location.search);
 const SHOT = params.has('shot');
 const A = (p) => `./assets/${p}`;
+const $ = (id) => document.getElementById(id);
 
 // ---------- Renderer ----------
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: SHOT });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
-renderer.setSize(window.innerWidth, window.innerHeight);
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: SHOT });
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.15;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-document.getElementById('app').appendChild(renderer.domElement);
-const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+$('app').appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x06090d);
-scene.fog = new THREE.FogExp2(0x0b121a, 0.028);
+const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.15, 160);
 
-const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 250);
+// ---------- Calidad ----------
+const MODES = ['auto', 'low', 'mid', 'high'];
+let mode = 'auto';
+try { mode = localStorage.getItem('tld2-mode') || 'auto'; } catch (e) {}
+if (!MODES.includes(mode)) mode = 'auto';
+const tierName = () => (mode === 'auto' ? detectTier() : mode);
 
-// ---------- Utilidades ----------
-const gltf = new GLTFLoader();
-const loadGLTF = (url) => new Promise((res, rej) => gltf.load(url, res, undefined, rej));
-const texLoader = new THREE.TextureLoader();
-function pbr(slot, repeat, extra = {}) {
-  const t = (k, srgb) => {
-    const x = texLoader.load(A(`textures/${slot}/${k}.jpg`));
-    x.wrapS = x.wrapT = THREE.RepeatWrapping;
-    x.repeat.set(repeat, repeat);
-    x.anisotropy = maxAniso;
-    if (srgb) x.colorSpace = THREE.SRGBColorSpace;
-    return x;
-  };
-  return new THREE.MeshStandardMaterial({
-    map: t('diff', true), normalMap: t('nor'), roughnessMap: t('rough'), roughness: 1, metalness: 0, ...extra
-  });
-}
-let seed = 11;
-const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const colliders = []; // círculos {x,z,r}
-const HOUSE = { x: 0, z: -9, hw: 3.4, hd: 2.8 };
-
-// ---------- Luces ----------
-const moon = new THREE.DirectionalLight(0x9db6e8, 1.6);
-moon.castShadow = true;
-moon.shadow.mapSize.set(2048, 2048);
-Object.assign(moon.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 1, far: 90 });
-moon.shadow.bias = -0.0005; moon.shadow.normalBias = 0.04;
-scene.add(moon, moon.target);
-scene.add(new THREE.HemisphereLight(0x2a3d55, 0x120e0a, 0.55));
-
-const flash = new THREE.SpotLight(0xfff1d6, 90, 38, 0.42, 0.65, 1.5);
-flash.castShadow = true;
-flash.shadow.mapSize.set(1024, 1024);
-flash.shadow.bias = -0.0004;
-scene.add(flash, flash.target);
-
-// ---------- Entorno (HDRI) ----------
-new RGBELoader().load(A('hdri/night.hdr'), (hdr) => {
-  hdr.mapping = THREE.EquirectangularReflectionMapping;
-  scene.environment = hdr;
-  scene.environmentIntensity = 0.45;
-  scene.background = hdr;
-  scene.backgroundBlurriness = 0.25;
-  scene.backgroundIntensity = 0.35;
+let world = null;
+const adaptive = new Adaptive(renderer, SHOT ? 'mid' : tierName(), (lvl) => world && world.configure(TIERS[adaptive.tierKey || tierName()], lvl));
+adaptive.tierKey = SHOT ? 'mid' : tierName();
+adaptive.locked = mode !== 'auto';
+const modeBtn = $('b-quality');
+const labelMode = () => { modeBtn.textContent = mode === 'auto' ? `Auto` : { low: 'Baja', mid: 'Media', high: 'Alta' }[mode]; };
+labelMode();
+modeBtn.addEventListener('click', () => {
+  mode = MODES[(MODES.indexOf(mode) + 1) % MODES.length];
+  try { localStorage.setItem('tld2-mode', mode); } catch (e) {}
+  adaptive.tierKey = tierName(); adaptive.locked = mode !== 'auto';
+  adaptive.setTier(adaptive.tierKey);
+  labelMode();
 });
 
-// ---------- Suelo ----------
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), pbr('ground', 90, { color: 0xbfc7b8 }));
-ground.rotation.x = -Math.PI / 2;
-ground.receiveShadow = true;
-scene.add(ground);
-
-// ---------- Casa ----------
-function buildHouse() {
-  const g = new THREE.Group();
-  const wallMat = pbr('wood', 3, { color: 0x9a8f86 });
-  const walls = new THREE.Mesh(new THREE.BoxGeometry(HOUSE.hw * 2, 3.2, HOUSE.hd * 2), wallMat);
-  walls.position.y = 1.6;
-  const roof = new THREE.Mesh(
-    new THREE.ConeGeometry(5.6, 2.2, 4),
-    new THREE.MeshStandardMaterial({ color: 0x1b1714, roughness: 0.95 })
-  );
-  roof.rotation.y = Math.PI / 4; roof.scale.set(1, 1, 0.82); roof.position.y = 4.3;
-  const door = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.2, 0.12), new THREE.MeshStandardMaterial({ color: 0x2a1c12, roughness: 0.9 }));
-  door.position.set(0, 1.1, HOUSE.hd + 0.05);
-  const glass = new THREE.MeshStandardMaterial({ color: 0x1a1208, emissive: 0xff9a45, emissiveIntensity: 1.8 });
-  for (const x of [-2, 2]) {
-    const w = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 0.1), glass);
-    w.position.set(x, 1.9, HOUSE.hd + 0.04); g.add(w);
-  }
-  g.add(walls, roof, door);
-  g.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
-  g.position.set(HOUSE.x, 0, HOUSE.z);
-  scene.add(g);
-  const wl = new THREE.PointLight(0xff9a45, 14, 14, 2); wl.position.set(0, 1.9, HOUSE.z + HOUSE.hd + 1.2);
-  scene.add(wl);
-  return wl;
-}
-const windowLight = buildHouse();
-
-// ---------- Árboles (instanciados) ----------
-function buildForest(n) {
-  const trunkG = new THREE.CylinderGeometry(0.16, 0.3, 4.2, 8); trunkG.translate(0, 2.1, 0);
-  const trunkM = new THREE.MeshStandardMaterial({ color: 0x2b2118, roughness: 1 });
-  const cones = [[1.7, 2.6, 3.2], [1.35, 2.4, 4.7], [0.95, 2.2, 6.0]].map(([r, h, y]) => {
-    const geo = new THREE.ConeGeometry(r, h, 9); geo.translate(0, y, 0); return geo;
-  });
-  const leafM = new THREE.MeshStandardMaterial({ color: 0x142318, roughness: 1, flatShading: true });
-  const trunk = new THREE.InstancedMesh(trunkG, trunkM, n);
-  const leaves = cones.map((c) => new THREE.InstancedMesh(c, leafM, n));
-  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(), e = new THREE.Euler();
-  let i = 0;
-  while (i < n) {
-    const a = rnd() * Math.PI * 2, r = 9 + rnd() * 80;
-    const x = Math.cos(a) * r, z = Math.sin(a) * r - 4;
-    if (Math.abs(x - HOUSE.x) < HOUSE.hw + 4 && Math.abs(z - HOUSE.z) < HOUSE.hd + 4) continue;
-    const k = 0.8 + rnd() * 1.1;
-    p.set(x, 0, z); s.set(k, k * (0.9 + rnd() * 0.5), k);
-    q.setFromEuler(e.set(0, rnd() * 6.28, (rnd() - 0.5) * 0.06));
-    m.compose(p, q, s);
-    trunk.setMatrixAt(i, m); leaves.forEach((l) => l.setMatrixAt(i, m));
-    colliders.push({ x, z, r: 0.45 * k });
-    i++;
-  }
-  [trunk, ...leaves].forEach((o) => { o.castShadow = o.receiveShadow = true; scene.add(o); });
-}
-buildForest(170);
-
-// ---------- Modelos CC0 (rocas, barriles, troncos, lámpara) ----------
-async function scatter(url, count, scaleRange, area, collideR) {
-  try {
-    const { scene: src } = await loadGLTF(url);
-    for (let i = 0; i < count; i++) {
-      const o = src.clone(true);
-      const k = scaleRange[0] + rnd() * (scaleRange[1] - scaleRange[0]);
-      const a = rnd() * Math.PI * 2, r = area[0] + rnd() * (area[1] - area[0]);
-      const x = Math.cos(a) * r, z = Math.sin(a) * r - 4;
-      if (Math.abs(x - HOUSE.x) < HOUSE.hw + 2 && Math.abs(z - HOUSE.z) < HOUSE.hd + 2) continue;
-      o.scale.setScalar(k); o.position.set(x, 0, z); o.rotation.y = rnd() * 6.28;
-      o.traverse((c) => { if (c.isMesh) { c.castShadow = c.receiveShadow = true; } });
-      scene.add(o);
-      if (collideR) colliders.push({ x, z, r: collideR * k });
-    }
-  } catch (e) { console.warn('modelo no cargó', url, e); }
-}
-let lantern = null;
-async function props() {
-  await Promise.all([
-    scatter(A('models/rock/boulder_01.gltf'), 26, [1.4, 3.2], [7, 55], 1.0),
-    scatter(A('models/barrel/Barrel_01.gltf'), 9, [1.4, 1.6], [5, 16], 0.45),
-    scatter(A('models/deadtree/dead_quiver_trunk.gltf'), 14, [0.9, 1.6], [8, 50], 0.35)
-  ]);
-  try {
-    const { scene: l } = await loadGLTF(A('models/lamp/Lantern_01.gltf'));
-    l.scale.setScalar(1.5); l.position.set(1.6, 0, HOUSE.z + HOUSE.hd + 1.4);
-    l.traverse((c) => { if (c.isMesh) c.castShadow = true; });
-    scene.add(l);
-    lantern = new THREE.PointLight(0xffb060, 10, 12, 2);
-    lantern.position.set(1.6, 0.9, HOUSE.z + HOUSE.hd + 1.4);
-    scene.add(lantern);
-  } catch (e) { console.warn('lámpara no cargó', e); }
-}
-
-// ---------- Jugador ----------
-const player = new THREE.Group();
-player.position.set(0, 0, 8);
-player.rotation.y = Math.PI;
-scene.add(player);
-let mixer = null, acts = {}, current = null;
-async function loadPlayer() {
-  const g = await loadGLTF(A('characters/Soldier.glb'));
-  const model = g.scene;
-  model.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; o.frustumCulled = false; } });
-  player.add(model);
-  mixer = new THREE.AnimationMixer(model);
-  for (const c of g.animations) if (['Idle', 'Walk', 'Run'].includes(c.name)) acts[c.name] = mixer.clipAction(c);
-  current = acts.Idle; current.play();
-}
-function play(name) {
-  const next = acts[name];
-  if (!next || next === current) return;
-  next.reset().play();
-  next.crossFadeFrom(current, 0.25, false);
-  current = next;
-}
+// ---------- Estado ----------
+const player = new Player();
+let yaw = 0, pitch = 0.1, shoulder = 1, flashOn = true, runHold = false, crouchOn = false;
+const input = { jx: 0, jy: 0, key: { w: 0, a: 0, s: 0, d: 0 } };
 
 // ---------- Controles táctiles ----------
-const input = { jx: 0, jy: 0, key: { w: 0, a: 0, s: 0, d: 0 } };
-let yaw = 0, pitch = 0.12, shoulder = 1, flashOn = true, runHold = false;
-const joyBase = document.getElementById('joy'), joyKnob = document.getElementById('knob');
+const joyBase = $('joy'), joyKnob = $('knob');
 let joyId = null, joyOrigin = { x: 0, y: 0 }, lookId = null, lastLook = { x: 0, y: 0 };
 const JOY_R = 56;
-
 window.addEventListener('pointerdown', (e) => {
-  if (e.target.closest('.btn')) return;
+  if (e.target.closest('.btn') || e.target.id === 'title') return;
   if (e.clientX < window.innerWidth * 0.45 && joyId === null) {
     joyId = e.pointerId; joyOrigin = { x: e.clientX, y: e.clientY };
     joyBase.style.display = 'block';
@@ -228,12 +80,20 @@ const endPtr = (e) => {
 };
 window.addEventListener('pointerup', endPtr);
 window.addEventListener('pointercancel', endPtr);
-document.getElementById('b-light').addEventListener('click', () => { flashOn = !flashOn; });
-document.getElementById('b-shoulder').addEventListener('click', () => { shoulder *= -1; });
-const bRun = document.getElementById('b-run');
+$('b-light').addEventListener('click', () => { flashOn = !flashOn; });
+$('b-shoulder').addEventListener('click', () => { shoulder *= -1; });
+$('b-crouch').addEventListener('click', () => { crouchOn = !crouchOn; $('b-crouch').classList.toggle('on', crouchOn); });
+const bRun = $('b-run');
 bRun.addEventListener('pointerdown', () => { runHold = true; bRun.classList.add('on'); });
 ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => bRun.addEventListener(ev, () => { runHold = false; bRun.classList.remove('on'); }));
-window.addEventListener('keydown', (e) => { if (e.key in input.key) input.key[e.key] = 1; if (e.key === 'f') flashOn = !flashOn; if (e.key === 'q') shoulder *= -1; });
+let showStats = false;
+$('title').addEventListener('click', () => { showStats = !showStats; $('stats').style.display = showStats ? 'block' : 'none'; });
+window.addEventListener('keydown', (e) => {
+  if (e.key in input.key) input.key[e.key] = 1;
+  if (e.key === 'f') flashOn = !flashOn;
+  if (e.key === 'q') shoulder *= -1;
+  if (e.key === 'c') { crouchOn = !crouchOn; $('b-crouch').classList.toggle('on', crouchOn); }
+});
 window.addEventListener('keyup', (e) => { if (e.key in input.key) input.key[e.key] = 0; });
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
@@ -241,14 +101,16 @@ window.addEventListener('resize', () => {
 });
 
 // ---------- Colisiones ----------
+let colliders = [];
 function collide(p) {
-  const pr = 0.4;
+  const pr = 0.38;
   for (const c of colliders) {
-    const dx = p.x - c.x, dz = p.z - c.z, d = Math.hypot(dx, dz), min = c.r + pr;
+    const dx = p.x - c.x, dz = p.z - c.z, min = c.r + pr;
+    if (dx > min || dx < -min || dz > min || dz < -min) continue;
+    const d = Math.hypot(dx, dz);
     if (d < min && d > 1e-4) { p.x = c.x + (dx / d) * min; p.z = c.z + (dz / d) * min; }
   }
-  const ex = HOUSE.hw + pr, ez = HOUSE.hd + pr;
-  const rx = p.x - HOUSE.x, rz = p.z - HOUSE.z;
+  const ex = HOUSE.hw + pr, ez = HOUSE.hd + pr, rx = p.x - HOUSE.x, rz = p.z - HOUSE.z;
   if (Math.abs(rx) < ex && Math.abs(rz) < ez) {
     if (ex - Math.abs(rx) < ez - Math.abs(rz)) p.x = HOUSE.x + Math.sign(rx || 1) * ex;
     else p.z = HOUSE.z + Math.sign(rz || 1) * ez;
@@ -256,72 +118,95 @@ function collide(p) {
 }
 
 // ---------- Bucle ----------
-const fwd = new THREE.Vector3(), right = new THREE.Vector3(), mv = new THREE.Vector3();
+const fwd = new THREE.Vector3(), right = new THREE.Vector3(), mv = new THREE.Vector3(), f3 = new THREE.Vector3();
 const head = new THREE.Vector3(), camPos = new THREE.Vector3(), look = new THREE.Vector3();
-let targetRot = Math.PI, speedNow = 0;
-const clock = new THREE.Clock();
-let frames = 0, ready = false;
+const bootT = performance.now();
+let targetRot = Math.PI, t = 0, last = performance.now(), raf = 0, frames = 0, ready = false, camH = 1.55, fpsAcc = 0, fpsN = 0;
 
-function frame() {
-  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+function frame(now) {
+  raf = requestAnimationFrame(frame);
+  const dt = Math.min((now - last) / 1000, 0.05); last = now; t += dt;
+  if (!SHOT) adaptive.tick(dt);
 
-  const kx = input.key.d - input.key.a, ky = input.key.w - input.key.s;
-  let jx = input.jx + kx, jy = input.jy + ky;
+  const jx = input.jx + input.key.d - input.key.a, jy = input.jy + input.key.w - input.key.s;
   const mag = Math.min(1, Math.hypot(jx, jy));
   fwd.set(-Math.sin(yaw), 0, -Math.cos(yaw)); right.set(Math.cos(yaw), 0, -Math.sin(yaw));
+  const pp = player.group.position;
+  player.crouchTarget = crouchOn ? 1 : 0;
   if (mag > 0.08) {
     mv.copy(fwd).multiplyScalar(jy).addScaledVector(right, jx).normalize();
-    const run = runHold || mag > 0.85;
-    const speed = (run ? 4.4 : 1.7) * (run ? 1 : Math.max(0.6, mag));
-    speedNow = speed;
-    player.position.addScaledVector(mv, speed * dt);
-    collide(player.position);
+    const run = !crouchOn && (runHold || mag > 0.85);
+    const speed = crouchOn ? 1.25 : run ? 4.4 : 1.7 * Math.max(0.6, mag);
+    pp.addScaledVector(mv, speed * dt);
+    collide(pp);
     targetRot = Math.atan2(mv.x, mv.z);
-    play(run ? 'Run' : 'Walk');
-    if (acts.Walk) acts.Walk.timeScale = 0.9 + mag * 0.4;
-  } else { speedNow = 0; play('Idle'); }
-  let d = targetRot - player.rotation.y;
+    player.play(crouchOn ? 'Walk' : run ? 'Run' : 'Walk', crouchOn ? 0.62 : run ? 1 : 0.9 + mag * 0.4);
+  } else player.play('Idle');
+  pp.y += (groundH(pp.x, pp.z) - pp.y) * Math.min(1, dt * 14);
+  let d = targetRot - player.group.rotation.y;
   d = Math.atan2(Math.sin(d), Math.cos(d));
-  player.rotation.y += d * Math.min(1, dt * 10);
-  if (mixer) mixer.update(dt);
+  player.group.rotation.y += d * Math.min(1, dt * 10);
+  player.update(dt);
 
   // cámara al hombro
   const cp = Math.cos(pitch), sp = Math.sin(pitch);
-  const f3 = new THREE.Vector3(-Math.sin(yaw) * cp, sp, -Math.cos(yaw) * cp);
-  head.set(player.position.x, 1.55, player.position.z);
-  camPos.copy(head).addScaledVector(f3, -3.1).addScaledVector(right, shoulder * 0.8);
-  camPos.y = Math.max(0.35, camPos.y);
-  look.copy(head).addScaledVector(f3, 6).addScaledVector(right, shoulder * 0.8);
-  camera.position.lerp(camPos, SHOT ? 1 : Math.min(1, dt * 12));
+  f3.set(-Math.sin(yaw) * cp, sp, -Math.cos(yaw) * cp);
+  camH += ((crouchOn ? 1.15 : 1.55) - camH) * Math.min(1, dt * 6);
+  head.set(pp.x, pp.y + camH, pp.z);
+  camPos.copy(head).addScaledVector(f3, -2.7).addScaledVector(right, shoulder * 0.75);
+  camPos.y = Math.max(groundH(camPos.x, camPos.z) + 0.3, camPos.y);
+  look.copy(head).addScaledVector(f3, 6).addScaledVector(right, shoulder * 0.75);
+  if (SHOT) camera.position.copy(camPos); else camera.position.lerp(camPos, Math.min(1, dt * 12));
   camera.lookAt(look);
 
-  // linterna sigue la mirada
-  flash.visible = flashOn;
-  flash.position.copy(head).addScaledVector(right, 0.25);
-  flash.target.position.copy(head).addScaledVector(f3, 12);
-  // luna sigue al jugador para sombras nítidas
-  moon.target.position.copy(player.position);
-  moon.position.copy(player.position).add(new THREE.Vector3(-14, 26, -10));
-
-  windowLight.intensity = 14 + Math.sin(t * 8) * 0.6 + Math.sin(t * 21) * 0.4;
-  if (lantern) lantern.intensity = 10 + Math.sin(t * 11) * 0.8 + Math.sin(t * 29) * 0.5;
+  if (world) world.update(dt, t, head.set(pp.x, pp.y, pp.z), flashOn, f3);
+  if (world && !SHOT && !params.has('fixed')) world.setPhase(Math.min(1, t / 420)); // atardecer → noche en ~7 min
 
   renderer.render(scene, camera);
-  if (ready && ++frames === 6) { window.__ready = true; if (SHOT) return; }
-  requestAnimationFrame(frame);
+
+  fpsAcc += dt; fpsN++;
+  if (showStats && fpsAcc > 0.5) {
+    const i = renderer.info.render;
+    $('stats').textContent = `${Math.round(fpsN / fpsAcc)} fps · res ${adaptive.pr.toFixed(2)} · calls ${i.calls} · tris ${(i.triangles / 1000).toFixed(0)}k · nivel ${adaptive.level}`;
+    fpsAcc = 0; fpsN = 0;
+  } else if (fpsAcc > 2) { fpsAcc = 0; fpsN = 0; }
+
+  if (SHOT && ready && performance.now() - bootT > 3500 && ++frames === 8) {
+    const i = renderer.info;
+    console.log('INFO ' + JSON.stringify({ calls: i.render.calls, tris: i.render.triangles, geos: i.memory.geometries, tex: i.memory.textures, progs: i.programs ? i.programs.length : 0 }));
+    window.__ready = true; cancelAnimationFrame(raf);
+  }
 }
+document.addEventListener('visibilitychange', () => {
+  if (SHOT) return;
+  if (document.hidden) cancelAnimationFrame(raf);
+  else { last = performance.now(); raf = requestAnimationFrame(frame); }
+});
 
 // ---------- Arranque ----------
-const loading = document.getElementById('loading');
 (async () => {
-  await Promise.all([loadPlayer(), props()]);
+  const tier = TIERS[adaptive.tierKey];
+  const [w] = await Promise.all([
+    createWorld({ scene, renderer, camera, A, tier, shot: SHOT }),
+    player.load(A('characters/Soldier.glb'))
+  ]);
+  world = w; colliders = w.colliders;
+  scene.add(player.group);
+  player.group.position.set(0, 0, 8); player.group.rotation.y = Math.PI;
   if (SHOT) {
-    yaw = parseFloat(params.get('yaw') ?? '0');
-    pitch = parseFloat(params.get('pitch') ?? '0.12');
-    player.position.set(parseFloat(params.get('px') ?? '0'), 0, parseFloat(params.get('pz') ?? '8'));
+    yaw = parseFloat(params.get('yaw') ?? '0'); pitch = parseFloat(params.get('pitch') ?? '0.1');
+    player.group.position.set(parseFloat(params.get('px') ?? '0'), 0, parseFloat(params.get('pz') ?? '8'));
+    player.group.position.y = groundH(player.group.position.x, player.group.position.z);
     flashOn = params.get('light') !== '0';
+    crouchOn = params.get('crouch') === '1'; player.crouch = crouchOn ? 1 : 0; camH = crouchOn ? 1.15 : 1.55;
+    if (params.get('anim')) player.play(params.get('anim'));
+    if (params.has('phase')) w.setPhase(parseFloat(params.get('phase')));
+    targetRot = parseFloat(params.get('rot') ?? String(Math.PI)); player.group.rotation.y = targetRot;
+  } else {
+    try { await renderer.compileAsync(scene, camera); } catch (e) {}
   }
   ready = true;
-  loading.style.display = 'none';
+  $('loading').style.display = 'none';
+  last = performance.now();
+  raf = requestAnimationFrame(frame);
 })();
-frame();
