@@ -43,7 +43,7 @@ modeBtn.addEventListener('click', () => {
 
 // ---------- Estado ----------
 const player = new Player();
-let yaw = 0, pitch = 0.16, shoulder = 1, flashOn = true, runHold = false, crouchOn = false;
+let yaw = 0, pitch = -0.02, shoulder = 1, flashOn = true, runHold = false, crouchOn = false;
 const input = { jx: 0, jy: 0, key: { w: 0, a: 0, s: 0, d: 0 } };
 
 // ---------- Controles táctiles ----------
@@ -151,9 +151,17 @@ function frame(now) {
   // cámara al hombro
   const cp = Math.cos(pitch), sp = Math.sin(pitch);
   f3.set(-Math.sin(yaw) * cp, sp, -Math.cos(yaw) * cp);
-  camH += ((crouchOn ? 1.15 : 1.55) - camH) * Math.min(1, dt * 6);
+  camH += ((crouchOn ? 1.2 : 1.65) - camH) * Math.min(1, dt * 6);
   head.set(pp.x, pp.y + camH, pp.z);
-  camPos.copy(head).addScaledVector(f3, -3.0).addScaledVector(right, shoulder * 0.8);
+  // la cámara no atraviesa árboles, rocas ni la casa: se acerca al personaje si algo bloquea el rayo
+  let dist = 3.0;
+  for (let s = 0.6; s <= 3.0; s += 0.4) {
+    const sx = head.x - f3.x * s + right.x * shoulder * 0.8 * (s / 3.0), sz = head.z - f3.z * s + right.z * shoulder * 0.8 * (s / 3.0);
+    let hit = Math.abs(sx - HOUSE.x) < HOUSE.hw + 0.35 && Math.abs(sz - HOUSE.z) < HOUSE.hd + 0.35;
+    if (!hit) for (const c of colliders) { const dx = sx - c.x, dz = sz - c.z, r = c.r + 0.3; if (dx * dx + dz * dz < r * r) { hit = true; break; } }
+    if (hit) { dist = Math.max(0.9, s - 0.4); break; }
+  }
+  camPos.copy(head).addScaledVector(f3, -dist).addScaledVector(right, shoulder * 0.8 * (dist / 3.0));
   camPos.y = Math.max(groundH(camPos.x, camPos.z) + 0.3, camPos.y);
   look.copy(head).addScaledVector(f3, 6).addScaledVector(right, shoulder * 0.75);
   if (SHOT) camera.position.copy(camPos); else camera.position.lerp(camPos, Math.min(1, dt * 12));
@@ -194,11 +202,11 @@ document.addEventListener('visibilitychange', () => {
   scene.add(player.group);
   player.group.position.set(0, 0, 8); player.group.rotation.y = Math.PI;
   if (SHOT) {
-    yaw = parseFloat(params.get('yaw') ?? '0'); pitch = parseFloat(params.get('pitch') ?? '0.16');
+    yaw = parseFloat(params.get('yaw') ?? '0'); pitch = parseFloat(params.get('pitch') ?? '-0.02');
     player.group.position.set(parseFloat(params.get('px') ?? '0'), 0, parseFloat(params.get('pz') ?? '8'));
     player.group.position.y = groundH(player.group.position.x, player.group.position.z);
     flashOn = params.get('light') !== '0';
-    crouchOn = params.get('crouch') === '1'; player.crouch = crouchOn ? 1 : 0; camH = crouchOn ? 1.15 : 1.55;
+    crouchOn = params.get('crouch') === '1'; player.crouch = crouchOn ? 1 : 0; camH = crouchOn ? 1.2 : 1.65;
     if (params.get('anim')) player.play(params.get('anim'));
     if (params.has('phase')) w.setPhase(parseFloat(params.get('phase')));
     targetRot = parseFloat(params.get('rot') ?? String(Math.PI)); player.group.rotation.y = targetRot;

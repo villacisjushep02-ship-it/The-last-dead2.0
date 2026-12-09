@@ -28,7 +28,16 @@ export class Player {
     model.traverse((o) => {
       if (o.isMesh) {
         o.castShadow = true; o.frustumCulled = false;
-        if (o.material) { o.material.envMapIntensity = 0.8; if (o.material.color) o.material.color.setRGB(0.34, 0.36, 0.3); }
+        if (o.material) {
+          o.material.envMapIntensity = 0.7;
+          // ropa gastada: quita el naranja del modelo de ejemplo y lo lleva a gris-oliva
+          o.material.onBeforeCompile = (sh) => {
+            sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>',
+              '#include <map_fragment>\nfloat lum = dot(diffuseColor.rgb, vec3(0.299,0.587,0.114));\ndiffuseColor.rgb = mix(vec3(lum), diffuseColor.rgb, 0.2) * vec3(0.8, 0.88, 0.72);');
+          };
+          o.material.customProgramCacheKey = () => 'worn-clothes';
+          o.material.needsUpdate = true;
+        }
       }
     });
     this.group.add(model);
