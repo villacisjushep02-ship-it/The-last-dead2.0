@@ -15,14 +15,22 @@
     @keyframes g { 0%{transform:translate(0,0)} 25%{transform:translate(-23px,17px)} 50%{transform:translate(19px,-31px)} 75%{transform:translate(-37px,-13px)} 100%{transform:translate(0,0)} }
     #joy { display: none; position: absolute; width: 140px; height: 140px; border-radius: 50%; border: 2px solid rgba(255,255,255,.25); background: rgba(255,255,255,.05); }
     #knob { position: absolute; left: 45px; top: 45px; width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,.4); }
-    .btn { pointer-events: auto; position: absolute; width: 58px; height: 58px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35);
-           background: rgba(0,0,0,.35); color: #fff; font-size: 10px; letter-spacing: .04em; display: flex; align-items: center; justify-content: center; text-transform: uppercase; }
-    .btn.on { background: rgba(255,255,255,.35); }
-    .btn.sm { width: 54px; height: 30px; border-radius: 15px; }
-    #b-fire { right: calc(26px + env(safe-area-inset-right)); bottom: 26px; width: 92px; height: 92px; background: rgba(150,30,20,.35); border-color: rgba(255,200,180,.5); font-size: 12px; }
-    #b-aim { right: calc(132px + env(safe-area-inset-right)); bottom: 34px; width: 62px; height: 62px; }
-    #b-reload { right: calc(34px + env(safe-area-inset-right)); bottom: 132px; width: 56px; height: 56px; }
-    #b-weapon { right: calc(106px + env(safe-area-inset-right)); bottom: 112px; width: 56px; height: 56px; }
+    .btn { pointer-events: auto; position: absolute; width: 58px; height: 58px; border-radius: 50%; box-sizing: border-box;
+           background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.16), rgba(20,22,20,.55) 62%); border: 1.5px solid rgba(235,240,230,.38);
+           box-shadow: 0 2px 10px rgba(0,0,0,.55), inset 0 0 0 3px rgba(0,0,0,.25); color: #e9eee6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+           font-size: 8px; letter-spacing: .1em; text-transform: uppercase; -webkit-tap-highlight-color: transparent; transition: transform .08s, background .12s, box-shadow .12s; }
+    .btn svg { width: 46%; height: 46%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 1px #000); }
+    .btn span { opacity: .75; }
+    .btn:active, .btn.on { transform: scale(.92); background: radial-gradient(circle at 50% 45%, rgba(255,230,190,.5), rgba(60,50,30,.6) 70%); border-color: rgba(255,235,200,.85); box-shadow: 0 0 14px rgba(255,200,120,.45), inset 0 0 0 3px rgba(0,0,0,.2); }
+    .btn.sm { width: 54px; height: 30px; border-radius: 15px; flex-direction: row; font-size: 10px; background: rgba(10,12,10,.5); }
+    .btn.sm svg { width: 15px; height: 15px; }
+    #b-fire { right: calc(26px + env(safe-area-inset-right)); bottom: 26px; width: 96px; height: 96px; border-color: rgba(255,170,150,.65);
+              background: radial-gradient(circle at 35% 30%, rgba(255,150,120,.35), rgba(110,18,12,.65) 65%); box-shadow: 0 0 18px rgba(200,40,20,.4), 0 2px 10px rgba(0,0,0,.6), inset 0 0 0 4px rgba(0,0,0,.25); font-size: 9px; }
+    #b-fire svg { width: 44%; height: 44%; }
+    #b-fire.on, #b-fire:active { background: radial-gradient(circle at 50% 45%, rgba(255,210,150,.8), rgba(190,50,20,.8) 70%); box-shadow: 0 0 26px rgba(255,120,60,.8); }
+    #b-aim { right: calc(134px + env(safe-area-inset-right)); bottom: 34px; width: 64px; height: 64px; }
+    #b-reload { right: calc(36px + env(safe-area-inset-right)); bottom: 134px; width: 56px; height: 56px; }
+    #b-weapon { right: calc(108px + env(safe-area-inset-right)); bottom: 116px; width: 56px; height: 56px; }
     #b-run { left: calc(20px + env(safe-area-inset-left)); bottom: 22px; width: 62px; height: 62px; }
     #b-crouch { left: calc(92px + env(safe-area-inset-left)); bottom: 22px; width: 62px; height: 62px; }
     #b-quality { top: 10px; right: calc(14px + env(safe-area-inset-right)); }
@@ -50,14 +58,14 @@
     <div id="wpn"><div id="wname"></div><div id="ammo"></div></div>
     <div id="joy"><div id="knob"></div></div>
     <div class="btn sm" id="b-quality">Auto</div>
-    <div class="btn sm" id="b-light">Luz</div>
-    <div class="btn sm" id="b-shoulder">Lado</div>
-    <div class="btn" id="b-crouch">Agachar</div>
-    <div class="btn" id="b-run">Correr</div>
-    <div class="btn" id="b-fire">Fuego</div>
-    <div class="btn" id="b-aim">Apuntar</div>
-    <div class="btn" id="b-reload">Recargar</div>
-    <div class="btn" id="b-weapon">Arma</div>
+    <div class="btn sm" id="b-light"><svg viewBox="0 0 24 24"><path d="M9 3h6l1 6H8zM8 9l-1 3h10l-1-3M12 12v8"/></svg></div>
+    <div class="btn sm" id="b-shoulder"><svg viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg></div>
+    <div class="btn" id="b-crouch"><svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="2"/><path d="M9 9l-2 5 4 1 1 5M7 14l-3 4M11 11l5 1 3 3"/></svg><span>Agachar</span></div>
+    <div class="btn" id="b-run"><svg viewBox="0 0 24 24"><circle cx="14" cy="4.5" r="2"/><path d="M6 21l3-5 3 1 2-5-3-2-3 3M12 10l5 2 3-2M12 17l2 4"/></svg><span>Correr</span></div>
+    <div class="btn" id="b-fire"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>Fuego</span></div>
+    <div class="btn" id="b-aim"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/></svg><span>Apuntar</span></div>
+    <div class="btn" id="b-reload"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 3v5h-5"/></svg><span>Recargar</span></div>
+    <div class="btn" id="b-weapon"><svg viewBox="0 0 24 24"><path d="M3 10h13l2-2h3v4h-3l-1 2h-4l-1 4H8l1-4H3z"/></svg><span>Arma</span></div>
   </div>
   <div id="loading">Cargando</div>
   <script type="module" src="/src/main.js"></script>
