@@ -293,7 +293,7 @@ export async function createWorld({ scene, renderer, camera, A, tier, shot = fal
           const sc = sMin + rnd() * (sMax - sMin);
           p.set(x, groundH(x, z) - 0.02, z); s.set(sc, sc * (0.85 + rnd() * 0.3), sc);
           q.setFromEuler(e.set(0, rnd() * 6.28, 0)); m.compose(p, q, s); mesh.setMatrixAt(k, m);
-          const v = 0.75 + rnd() * 0.45; col.setRGB(v, v * (0.95 + rnd() * 0.1), v * 0.85); mesh.setColorAt(k, col);
+          const v = 0.75 + rnd() * 0.45; if (tag === 'b') col.setRGB(v * 0.5, v * 0.62, v * 0.42); else col.setRGB(v, v * (0.95 + rnd() * 0.1), v * 0.85); mesh.setColorAt(k, col);
           k++;
         }
         mesh.count = k; mesh.computeBoundingSphere(); mesh.visible = false; mesh.receiveShadow = true;

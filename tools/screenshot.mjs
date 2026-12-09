@@ -12,14 +12,14 @@ page.on('pageerror', (e) => console.log('[error]', e.message));
 const views = [
   'yaw=0&pz=8&phase=0.05',
   'yaw=0&pz=8&rot=0&pitch=0.1&phase=0.05',
-  'yaw=1.57&pz=8&rot=4.71&weapon=rifle&aim=1&phase=0.1',
-  'yaw=1.57&pz=8&rot=4.71&anim=run&phase=0.1&at=1.1',
-  'yaw=1.57&pz=8&rot=4.71&weapon=bat&anim=swing&at=0.36&phase=0.1',
-  'yaw=0.8&pz=8&rot=3.94&weapon=pistol&anim=fire&aim=1&at=0.5&phase=0.9',
-  'yaw=1.57&pz=8&rot=4.71&weapon=rifle&anim=reload&at=1.3&phase=0.1',
+  'yaw=0&pz=8&rot=4.71&weapon=rifle&aim=1&phase=0.1',
+  'yaw=0&pz=8&rot=4.71&anim=run&phase=0.1&at=1.1',
+  'yaw=0&pz=8&rot=4.71&weapon=bat&anim=swing&at=0.36&phase=0.1',
+  'yaw=0&pz=8&rot=5.4&weapon=pistol&anim=fire&aim=1&at=0.5&phase=0.9',
+  'yaw=0&pz=8&rot=4.71&weapon=rifle&anim=reload&at=1.3&phase=0.1',
   'yaw=2.4&pz=4&px=-7&phase=0.9',
   'yaw=0.5&pz=10&px=2&crouch=1&phase=0.05&weapon=pistol&aim=1&rot=3.64',
-  'yaw=1.57&pz=8&rot=4.71&weapon=fists&anim=punch&at=0.25&phase=0.1',
+  'yaw=0&pz=8&rot=4.71&weapon=fists&anim=punch&at=0.25&phase=0.1',
   'yaw=0&pz=14&px=-10&pitch=0.25&phase=0.1'
 ];
 for (let i = 0; i < views.length; i++) {

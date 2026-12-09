@@ -170,7 +170,7 @@ export class Survivor {
     this.root.add(this.bones[0]);
     this.root.updateMatrixWorld(true);
     const skeleton = new THREE.Skeleton(this.bones);
-    const mesh = new THREE.SkinnedMesh(buildBody(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0.0 }));
+    const mesh = new THREE.SkinnedMesh(buildBody(), new THREE.MeshStandardMaterial({ vertexColors: true, color: 0xb8b8b8, roughness: 0.9, metalness: 0.0 }));
     mesh.add(this.bones[0]);
     mesh.bind(skeleton);
     mesh.castShadow = true; mesh.frustumCulled = false;
