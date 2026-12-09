@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { mulberry, pine, rock, deadTree, fallenLog, grassTuft, addSway } from './geo.js';
+import { mulberry, pine, rock, deadTree, fallenLog, grassTuft, addSway, birch, maple, bush, fern } from './geo.js';
 
 export const HOUSE = { x: 0, z: -9, hw: 3.4, hd: 2.8 };
-const CELL = 32, GCHUNK = 12;
+const CELL = 40, GCHUNK = 12;
 
 export function groundH(x, z) {
   const d = Math.hypot(x - HOUSE.x, z - 2);
@@ -89,6 +89,8 @@ export async function createWorld({ scene, renderer, camera, A, tier, shot = fal
   scene.add(sun, sun.target);
   const hemi = new THREE.HemisphereLight(0xffffff, 0x000000, 1);
   scene.add(hemi);
+  const muzzle = new THREE.PointLight(0xffb060, 0, 9, 1.8);
+  scene.add(muzzle);
   const flash = new THREE.SpotLight(0xffefd2, 70, 34, 0.42, 0.75, 1.6);
   scene.add(flash, flash.target);
 
@@ -148,10 +150,16 @@ export async function createWorld({ scene, renderer, camera, A, tier, shot = fal
     scene.add(ground);
   }
 
-  // ---------------- Bosque por celdas con LOD ----------------
+  // ---------------- Bosque por celdas con LOD (4 especies en parches) ----------------
   const foliageMat = addSway(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), timeU, 0.0032);
-  const pine0 = pine(0, 5), pine1 = pine(1, 5);
+  const SPECIES = [
+    { name: 'pine', g0: pine(0, 5), g1: pine(1, 5), r: 0.34, h: 9, s0: 0.8, s1: 1.7 },
+    { name: 'spruce', g0: pine(0, 8, { H: 9.2, tiers0: 12, N0: 10, r0: 1.35, taper: 1.15, tierH: 1.35, tint: [0.15, 0.25, 0.2] }), g1: pine(1, 8, { H: 9.2, tiers1: 7, N1: 7, r0: 1.35, taper: 1.15, tierH: 1.35, tint: [0.15, 0.25, 0.2] }), r: 0.3, h: 10, s0: 0.75, s1: 1.45 },
+    { name: 'birch', g0: birch(0, 3), g1: birch(1, 3), r: 0.2, h: 8, s0: 0.85, s1: 1.45 },
+    { name: 'maple', g0: maple(0, 4), g1: maple(1, 4), r: 0.38, h: 7, s0: 0.85, s1: 1.4 }
+  ];
   const cells = new Map();
+  const patch = (x, z) => Math.sin(x * 0.045 + 1.7) * Math.cos(z * 0.05 - 0.6) + 0.5 * Math.sin((x + z) * 0.11);
   {
     const NT = Math.round(360 * cfg.trees), trees = [];
     const clear = (x, z) => Math.abs(x - HOUSE.x) < 11 && z > -18 && z < 17;
@@ -161,29 +169,39 @@ export async function createWorld({ scene, renderer, camera, A, tier, shot = fal
       if (clear(x, z)) continue;
       let ok = true;
       for (const t of trees) if ((t.x - x) ** 2 + (t.z - z) ** 2 < 3.4) { ok = false; break; }
-      if (ok) trees.push({ x, z, s: 0.8 + rnd() * 0.95, rot: rnd() * 6.28, k: 0.8 + rnd() * 0.4 });
+      if (!ok) continue;
+      const n = patch(x, z), u = rnd();
+      // parches: abedules/arces en zonas claras, abetos en zonas altas, pinos de fondo
+      const w = [1.2, 0.3 + Math.max(0, n) * 1.4, 0.15 + Math.max(0, -n) * 1.5, 0.1 + Math.max(0, Math.sin(x * 0.06 - z * 0.07)) * 1.0];
+      const tot = w[0] + w[1] + w[2] + w[3]; let acc = 0, sp = 0;
+      for (; sp < 3; sp++) { acc += w[sp] / tot; if (u < acc) break; }
+      const S = SPECIES[sp];
+      trees.push({ x, z, sp, s: S.s0 + rnd() * (S.s1 - S.s0), rot: rnd() * 6.28, k: 0.8 + rnd() * 0.4 });
     }
     for (const t of trees) {
       const key = `${Math.floor(t.x / CELL)},${Math.floor(t.z / CELL)}`;
-      if (!cells.has(key)) cells.set(key, { cx: (Math.floor(t.x / CELL) + 0.5) * CELL, cz: (Math.floor(t.z / CELL) + 0.5) * CELL, list: [] });
-      cells.get(key).list.push(t);
-      colliders.push({ x: t.x, z: t.z, r: 0.34 * t.s });
+      if (!cells.has(key)) cells.set(key, { cx: (Math.floor(t.x / CELL) + 0.5) * CELL, cz: (Math.floor(t.z / CELL) + 0.5) * CELL, lists: [[], [], [], []], parts: [] });
+      cells.get(key).lists[t.sp].push(t);
+      colliders.push({ x: t.x, z: t.z, r: SPECIES[t.sp].r * t.s, h: SPECIES[t.sp].h * t.s });
     }
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), s = new THREE.Vector3(), col = new THREE.Color();
     for (const c of cells.values()) {
-      const n = c.list.length;
-      c.lod0 = new THREE.InstancedMesh(pine0, foliageMat, n);
-      c.lod1 = new THREE.InstancedMesh(pine1, foliageMat, n);
-      c.list.forEach((t, i) => {
-        p.set(t.x, groundH(t.x, t.z) - 0.1, t.z); s.set(t.s, t.s * (0.9 + t.k * 0.2), t.s);
-        q.setFromEuler(e.set((t.k - 1) * 0.1, t.rot, (t.k - 1) * 0.08));
-        m.compose(p, q, s);
-        c.lod0.setMatrixAt(i, m); c.lod1.setMatrixAt(i, m);
-        col.setRGB(t.k, 0.9 + (t.k - 0.8) * 0.3, t.k * 0.9);
-        c.lod0.setColorAt(i, col); c.lod1.setColorAt(i, col);
+      c.lists.forEach((list, si) => {
+        if (!list.length) return;
+        const n = list.length, S = SPECIES[si];
+        const l0 = new THREE.InstancedMesh(S.g0, foliageMat, n), l1 = new THREE.InstancedMesh(S.g1, foliageMat, n);
+        list.forEach((t, i) => {
+          p.set(t.x, groundH(t.x, t.z) - 0.1, t.z); s.set(t.s, t.s * (0.9 + t.k * 0.2), t.s);
+          q.setFromEuler(e.set((t.k - 1) * 0.1, t.rot, (t.k - 1) * 0.08));
+          m.compose(p, q, s);
+          l0.setMatrixAt(i, m); l1.setMatrixAt(i, m);
+          col.setRGB(t.k, 0.9 + (t.k - 0.8) * 0.3, t.k * 0.9);
+          l0.setColorAt(i, col); l1.setColorAt(i, col);
+        });
+        for (const l of [l0, l1]) { l.computeBoundingSphere(); l.visible = false; scene.add(l); }
+        l0.castShadow = true; l0.receiveShadow = true;
+        c.parts.push([l0, l1]);
       });
-      for (const l of [c.lod0, c.lod1]) { l.computeBoundingSphere(); l.visible = false; scene.add(l); }
-      c.lod0.castShadow = true; c.lod0.receiveShadow = true;
     }
   }
 
@@ -203,7 +221,7 @@ export async function createWorld({ scene, renderer, camera, A, tier, shot = fal
       s.set(k * (opts.squash ? 1 + rnd() * 0.5 : 1), k, k * (opts.squash ? 1 + rnd() * 0.4 : 1));
       q.setFromEuler(e.set(0, rnd() * 6.28, 0));
       m.compose(p, q, s); mesh.setMatrixAt(i++, m);
-      if (colR) colliders.push({ x, z, r: colR * k });
+      if (colR) colliders.push({ x, z, r: colR * k, h: (opts.h || 1.4) * k });
     }
     mesh.count = i; mesh.computeBoundingSphere();
     mesh.castShadow = mesh.receiveShadow = true;
@@ -211,7 +229,7 @@ export async function createWorld({ scene, renderer, camera, A, tier, shot = fal
     return mesh;
   }
   scatter(rock(3), rockMat, 30, 6, 80, 0.9, 2.4, 0.85, { squash: true });
-  scatter(deadTree(2), barkMat, 16, 9, 70, 0.9, 1.5, 0.3);
+  scatter(deadTree(2), barkMat, 16, 9, 70, 0.9, 1.5, 0.3, { h: 5 });
   scatter(fallenLog(4), barkMat, 10, 6, 50, 0.9, 1.3, 0);
 
   // Barriles: geometría de Poly Haven (2.7k tris) instanciada, con textura reducida
@@ -226,7 +244,7 @@ export async function createWorld({ scene, renderer, camera, A, tier, shot = fal
     const spots = [[3.8, -4.6], [4.7, -4.2], [-4.4, -5.0], [-5.6, -3.2], [5.9, -8.4], [-6.4, -9.5], [7.2, -2.6], [-3.0, -1.6]];
     const mesh = new THREE.InstancedMesh(geo, mat, spots.length);
     const m = new THREE.Matrix4();
-    spots.forEach(([x, z], i) => { m.makeRotationY(rnd() * 6.28).setPosition(x, groundH(x, z), z); mesh.setMatrixAt(i, m); colliders.push({ x, z, r: 0.45 }); });
+    spots.forEach(([x, z], i) => { m.makeRotationY(rnd() * 6.28).setPosition(x, groundH(x, z), z); mesh.setMatrixAt(i, m); colliders.push({ x, z, r: 0.45, h: 0.95 }); });
     mesh.castShadow = mesh.receiveShadow = true; mesh.computeBoundingSphere(); scene.add(mesh);
   } catch (e) { console.warn('barriles no cargaron', e); }
 
@@ -256,6 +274,34 @@ export async function createWorld({ scene, renderer, camera, A, tier, shot = fal
     }
   }
   let grassOn = true;
+
+  // ---------------- Sotobosque: helechos y arbustos ----------------
+  const under = [];
+  {
+    const fmat = addSway(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), timeU, 0.22, true, false);
+    const fern0 = fern(2), bush0 = bush(6), CH = 16, HALF = 80, n = Math.round(HALF * 2 / CH);
+    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), s = new THREE.Vector3(), col = new THREE.Color();
+    for (let ix = 0; ix < n; ix++) for (let iz = 0; iz < n; iz++) {
+      const x0 = -HALF + ix * CH, z0 = -HALF + iz * CH;
+      if (Math.hypot(x0 + CH / 2, z0 + CH / 2) > 90) continue;
+      for (const [geo, mat, N, sMin, sMax, tag] of [[fern0, fmat, 16, 0.7, 1.3, 'f'], [bush0, foliageMat, 3, 0.8, 1.5, 'b']]) {
+        const mesh = new THREE.InstancedMesh(geo, mat, N); let k = 0;
+        for (let i = 0; i < N; i++) {
+          const x = x0 + rnd() * CH, z = z0 + rnd() * CH;
+          if (Math.abs(x - HOUSE.x) < HOUSE.hw + 1.2 && Math.abs(z - HOUSE.z) < HOUSE.hd + 1.2) continue;
+          if (Math.abs(x - HOUSE.x) < 6 && z > -6 && z < 14) continue;
+          const sc = sMin + rnd() * (sMax - sMin);
+          p.set(x, groundH(x, z) - 0.02, z); s.set(sc, sc * (0.85 + rnd() * 0.3), sc);
+          q.setFromEuler(e.set(0, rnd() * 6.28, 0)); m.compose(p, q, s); mesh.setMatrixAt(k, m);
+          const v = 0.75 + rnd() * 0.45; col.setRGB(v, v * (0.95 + rnd() * 0.1), v * 0.85); mesh.setColorAt(k, col);
+          k++;
+        }
+        mesh.count = k; mesh.computeBoundingSphere(); mesh.visible = false; mesh.receiveShadow = true;
+        mesh.userData.c = [x0 + CH / 2, z0 + CH / 2]; mesh.userData.far = tag === 'f' ? 1 : 1.6;
+        scene.add(mesh); under.push(mesh);
+      }
+    }
+  }
 
   // ---------------- Casa abandonada ----------------
   const glowTex = glowTexture();
@@ -302,7 +348,7 @@ export async function createWorld({ scene, renderer, camera, A, tier, shot = fal
       const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff9a3c, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.8 }));
       s.scale.set(4.2, 4.2, 1); s.position.set(HOUSE.x + x, y, HOUSE.z + z); scene.add(s); glows.push(s);
     }
-    colliders.push({ x: HOUSE.x + 1.7, z: HOUSE.z + hd + 1.6, r: 0.25 }, { x: HOUSE.x - 1.7, z: HOUSE.z + hd + 1.6, r: 0.25 });
+    colliders.push({ x: HOUSE.x + 1.7, z: HOUSE.z + hd + 1.6, r: 0.25, h: 2.6 }, { x: HOUSE.x - 1.7, z: HOUSE.z + hd + 1.6, r: 0.25, h: 2.6 });
   }
 
   // ---------------- Esporas flotantes ----------------
@@ -344,7 +390,12 @@ export async function createWorld({ scene, renderer, camera, A, tier, shot = fal
       for (const c of cells.values()) {
         const dx = Math.max(Math.abs(player.x - c.cx) - CELL / 2, 0), dz = Math.max(Math.abs(player.z - c.cz) - CELL / 2, 0);
         const d = Math.hypot(dx, dz);
-        c.lod0.visible = d < cfg.lod0; c.lod1.visible = d >= cfg.lod0 && d < 104;
+        const v0 = d < cfg.lod0, v1 = d >= cfg.lod0 && d < 104;
+        for (const [l0, l1] of c.parts) { l0.visible = v0; l1.visible = v1; }
+      }
+      for (const g of under) {
+        const d = Math.hypot(player.x - g.userData.c[0], player.z - g.userData.c[1]);
+        g.visible = d < Math.max(cfg.grass, 14) * 1.8 * g.userData.far + 8;
       }
       for (const g of grass) {
         const d = Math.hypot(player.x - g.userData.c[0], player.z - g.userData.c[1]);
@@ -370,5 +421,50 @@ export async function createWorld({ scene, renderer, camera, A, tier, shot = fal
     points.material.opacity = 0.35 + phase * 0.35;
   }
 
-  return { update, setPhase, configure, colliders, getPhase: () => phase, flash };
+  // Rayo analítico contra suelo, troncos/rocas (cilindros verticales) y la casa
+  const _p = new THREE.Vector3();
+  function rayHit(o, d, max) {
+    let best = max, type = null, nx = 0, ny = 1, nz = 0;
+    // suelo
+    let prev = 0;
+    for (let t = 0.6; t <= best; t += 0.6) {
+      const y = o.y + d.y * t;
+      if (y < groundH(o.x + d.x * t, o.z + d.z * t)) {
+        let a = prev, b = t;
+        for (let i = 0; i < 6; i++) { const m = (a + b) / 2; if (o.y + d.y * m < groundH(o.x + d.x * m, o.z + d.z * m)) b = m; else a = m; }
+        best = b; type = 'ground'; ny = 1; nx = nz = 0; break;
+      }
+      prev = t;
+    }
+    // cilindros
+    const a = d.x * d.x + d.z * d.z;
+    if (a > 1e-6) for (const c of colliders) {
+      if (!c.h) continue;
+      const ox = o.x - c.x, oz = o.z - c.z, b = ox * d.x + oz * d.z, cc = ox * ox + oz * oz - c.r * c.r;
+      const disc = b * b - a * cc; if (disc < 0) continue;
+      const t = (-b - Math.sqrt(disc)) / a; if (t < 0 || t >= best) continue;
+      const y = o.y + d.y * t, gy = groundH(c.x, c.z);
+      if (y < gy - 0.2 || y > gy + c.h) continue;
+      best = t; type = c.h > 3 ? 'tree' : 'rock';
+      nx = ox + d.x * t; nz = oz + d.z * t; const l = Math.hypot(nx, nz) || 1; nx /= l; nz /= l; ny = 0;
+    }
+    // casa
+    {
+      const lo = [HOUSE.x - HOUSE.hw, 0, HOUSE.z - HOUSE.hd], hi = [HOUSE.x + HOUSE.hw, 3.2, HOUSE.z + HOUSE.hd];
+      const oo = [o.x, o.y, o.z], dd = [d.x, d.y, d.z]; let t0 = 0, t1 = best, ax = -1, sg = 0, ok = true;
+      for (let i = 0; i < 3; i++) {
+        if (Math.abs(dd[i]) < 1e-6) { if (oo[i] < lo[i] || oo[i] > hi[i]) { ok = false; break; } continue; }
+        let ta = (lo[i] - oo[i]) / dd[i], tb = (hi[i] - oo[i]) / dd[i], s2 = -1;
+        if (ta > tb) { const tmp = ta; ta = tb; tb = tmp; s2 = 1; }
+        if (ta > t0) { t0 = ta; ax = i; sg = s2; }
+        if (tb < t1) t1 = tb;
+        if (t0 > t1) { ok = false; break; }
+      }
+      if (ok && ax >= 0 && t0 < best) { best = t0; type = 'house'; nx = ny = nz = 0; if (ax === 0) nx = sg; else if (ax === 1) ny = sg; else nz = sg; }
+    }
+    if (!type) return null;
+    return { dist: best, type, point: _p.set(o.x + d.x * best, o.y + d.y * best, o.z + d.z * best).clone(), normal: new THREE.Vector3(nx, ny, nz) };
+  }
+
+  return { update, setPhase, rayHit, muzzle, glowTex, configure, colliders, getPhase: () => phase, flash };
 }

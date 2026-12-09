@@ -59,19 +59,25 @@ function skirt(y0, r, h, N, rnd, shade, tint) {
   return g;
 }
 
-// Pino. lod 0 ≈ 330 triángulos, lod 1 ≈ 90.
-export function pine(lod, seed = 1) {
+// Pino / abeto parametrizable. lod 0 ≈ 400-500 triángulos, lod 1 ≈ 100.
+export function pine(lod, seed = 1, o = {}) {
   const rnd = mulberry(seed);
-  const H = 7.2, parts = [];
-  parts.push(taperedCyl(new THREE.Vector3(0, 0, 0), UP, H * 0.78, 0.06, 0.24, 6, [0.2, 0.14, 0.09], false));
-  const tiers = lod === 0 ? 7 : 4, N = lod === 0 ? 12 : 7;
+  const { H = 7.2, tiers0 = 9, tiers1 = 4, N0 = 14, N1 = 7, r0 = 2.0, taper = 1.5, tierH = 1.55, tint = [0.25, 0.31, 0.17], yb = 1.5, bark = [0.2, 0.14, 0.09] } = o;
+  const parts = [];
+  parts.push(taperedCyl(new THREE.Vector3(0, 0, 0), UP, H * 0.8, 0.06, 0.24, 6, bark, false));
+  const tiers = lod === 0 ? tiers0 : tiers1, N = lod === 0 ? N0 : N1;
   for (let i = 0; i < tiers; i++) {
     const t = i / (tiers - 1);
-    const y0 = 1.5 + t * (H - 2.9);
-    const r = (2.0 - t * 1.5) * (lod === 0 ? 1 : 1.12);
-    const h = (1.55 - t * 0.45) * (lod === 0 ? 1 : 1.35);
-    const shade = 0.55 + t * 0.55;
-    parts.push(skirt(y0, r, h, N, rnd, shade, [0.25, 0.31, 0.17]));
+    const y0 = yb + t * (H - yb - 1.4);
+    const r = (r0 - t * taper) * (lod === 0 ? 1 : 1.12);
+    const h = (tierH - t * 0.3) * (lod === 0 ? 1 : 1.4) * (1 + 0.15 * Math.sin(i * 2.3));
+    parts.push(skirt(y0, r, h, N, rnd, 0.5 + t * 0.6, tint));
+  }
+  if (lod === 0) {
+    for (let i = 0; i < 4; i++) {
+      const a = rnd() * 6.28;
+      parts.push(taperedCyl(new THREE.Vector3(0, 0.7 + rnd() * 0.7, 0), new THREE.Vector3(Math.cos(a), 0.25, Math.sin(a)), 0.5, 0.008, 0.03, 4, [0.25, 0.18, 0.12], false));
+    }
   }
   return mergeGeometries(parts);
 }
@@ -193,4 +199,104 @@ export function addSway(mat, timeUniform, amp, flatNormals = false, nearFade = f
     }
   };
   return mat;
+}
+
+
+// ---------- Copas de hoja ancha ----------
+function blob(cx, cy, cz, rx, ry, rz, seed, cDark, cLight, amp = 0.22) {
+  const rnd = mulberry(seed);
+  let g = new THREE.IcosahedronGeometry(1, 1);
+  g.deleteAttribute('normal'); g.deleteAttribute('uv');
+  g = mergeVertices(g);
+  const p = g.attributes.position, n = p.count, col = new Float32Array(n * 3), v = new THREE.Vector3(), o = rnd() * 10;
+  for (let i = 0; i < n; i++) {
+    v.fromBufferAttribute(p, i).normalize();
+    const d = 1 + amp * nz(v.x * 2.1 + o, v.y * 2.1, v.z * 2.1 - o) + (rnd() - 0.5) * 0.12;
+    p.setXYZ(i, cx + v.x * rx * d, cy + v.y * ry * d, cz + v.z * rz * d);
+    const t = (v.y + 1) / 2, k = 0.8 + rnd() * 0.35;
+    col[i * 3] = (cDark[0] + (cLight[0] - cDark[0]) * t) * k;
+    col[i * 3 + 1] = (cDark[1] + (cLight[1] - cDark[1]) * t) * k;
+    col[i * 3 + 2] = (cDark[2] + (cLight[2] - cDark[2]) * t) * k;
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2));
+  g.computeVertexNormals();
+  return g;
+}
+
+// Abedul: tronco claro con marcas oscuras y copa amarillo-verdosa
+export function birch(lod, seed = 1) {
+  const rnd = mulberry(seed), parts = [], H = 6.6, V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const segs = lod === 0 ? 9 : 1;
+  for (let i = 0; i < segs; i++) {
+    const y0 = (i * H) / segs, y1 = ((i + 1) * H) / segs, r0 = 0.1 - 0.055 * (y0 / H), r1 = 0.1 - 0.055 * (y1 / H);
+    const dark = lod === 0 && i % 3 === 2;
+    parts.push(taperedCyl(V(0, y0, 0), UP, (y1 - y0) * (dark ? 0.96 : 1), r1, r0, 6, dark ? [0.1, 0.09, 0.08] : [0.78, 0.76, 0.68], false));
+  }
+  const nb = lod === 0 ? 6 : 3;
+  for (let i = 0; i < nb; i++) {
+    const a = rnd() * 6.28, y = 3 + rnd() * 3;
+    parts.push(taperedCyl(V(0, y, 0), V(Math.cos(a) * 0.7, 0.6, Math.sin(a) * 0.7), 1.2, 0.01, 0.04, 4, [0.7, 0.68, 0.6], false));
+  }
+  const nbl = lod === 0 ? 7 : 3;
+  for (let i = 0; i < nbl; i++) {
+    const a = rnd() * 6.28, rr = 0.4 + rnd() * 0.7;
+    parts.push(blob(Math.cos(a) * rr, 4.6 + rnd() * 2.4, Math.sin(a) * rr, 0.8 + rnd() * 0.5, 0.65 + rnd() * 0.4, 0.8 + rnd() * 0.5, seed * 13 + i, [0.3, 0.36, 0.09], [0.72, 0.64, 0.18]));
+  }
+  return mergeGeometries(parts);
+}
+
+// Arce otoñal: tronco grueso con ramas y copa naranja-roja
+export function maple(lod, seed = 1) {
+  const rnd = mulberry(seed), parts = [], V = (x, y, z) => new THREE.Vector3(x, y, z);
+  parts.push(taperedCyl(V(0, 0, 0), UP, 3.6, 0.12, 0.2, 7, [0.22, 0.16, 0.11]));
+  const nb = lod === 0 ? 5 : 3;
+  for (let i = 0; i < nb; i++) {
+    const a = (i / nb) * 6.28 + rnd(), y = 2.4 + rnd() * 1.1;
+    parts.push(taperedCyl(V(0, y, 0), V(Math.cos(a) * 0.8, 0.8, Math.sin(a) * 0.8), 1.7, 0.04, 0.11, 5, [0.24, 0.17, 0.12], false));
+  }
+  const nbl = lod === 0 ? 8 : 4;
+  for (let i = 0; i < nbl; i++) {
+    const a = rnd() * 6.28, rr = 0.3 + rnd() * 1.4, pal = rnd() < 0.55;
+    parts.push(blob(Math.cos(a) * rr, 4.0 + rnd() * 2.2, Math.sin(a) * rr, 1.0 + rnd() * 0.6, 0.8 + rnd() * 0.5, 1.0 + rnd() * 0.6, seed * 17 + i,
+      pal ? [0.42, 0.13, 0.04] : [0.4, 0.3, 0.07], pal ? [0.9, 0.46, 0.08] : [0.8, 0.62, 0.12]));
+  }
+  return mergeGeometries(parts);
+}
+
+// Arbusto bajo
+export function bush(seed = 1) {
+  const pal = seed % 2 === 0;
+  const lo = pal ? [0.09, 0.15, 0.06] : [0.3, 0.14, 0.05], hi = pal ? [0.32, 0.4, 0.13] : [0.6, 0.34, 0.08];
+  return mergeGeometries([
+    blob(0, 0.35, 0, 0.7, 0.45, 0.65, seed, lo, hi),
+    blob(0.45, 0.28, 0.2, 0.5, 0.35, 0.45, seed + 1, lo, hi),
+    blob(-0.4, 0.26, -0.2, 0.5, 0.33, 0.45, seed + 2, lo, hi)
+  ]);
+}
+
+// Helecho: 8 frondas arqueadas (~64 triángulos)
+export function fern(seed = 1) {
+  const rnd = mulberry(seed), pos = [], col = [], idx = [];
+  let base = 0;
+  for (let f = 0; f < 8; f++) {
+    const a = (f / 8) * 6.28 + rnd() * 0.4, len = 0.45 + rnd() * 0.35, w = 0.07 + rnd() * 0.04;
+    const ca = Math.cos(a), sa = Math.sin(a), px = -sa, pz = ca, SG = 4;
+    for (let s = 0; s <= SG; s++) {
+      const t = s / SG, r = len * t, y = 0.04 + Math.sin(t * Math.PI * 0.85) * len * 0.55;
+      const wd = w * Math.pow(1 - t * 0.9, 0.7) * (0.4 + Math.sin(t * Math.PI) * 0.8);
+      const c = [0.07 + 0.2 * t, 0.12 + 0.26 * t, 0.04 + 0.08 * t];
+      for (const sg of [-1, 1]) { pos.push(ca * r + px * wd * sg, y, sa * r + pz * wd * sg); col.push(c[0], c[1], c[2]); }
+      if (s > 0) { const i = base + (s - 1) * 2; idx.push(i, i + 1, i + 2, i + 1, i + 3, i + 2); }
+    }
+    base += (SG + 1) * 2;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  const nrm = new Float32Array(pos.length); for (let i = 1; i < nrm.length; i += 3) nrm[i] = 1;
+  g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2), 2));
+  g.setIndex(idx);
+  return g;
 }

@@ -18,11 +18,23 @@
     .btn { pointer-events: auto; position: absolute; width: 58px; height: 58px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35);
            background: rgba(0,0,0,.35); color: #fff; font-size: 10px; letter-spacing: .04em; display: flex; align-items: center; justify-content: center; text-transform: uppercase; }
     .btn.on { background: rgba(255,255,255,.35); }
-    #b-run { right: calc(24px + env(safe-area-inset-right)); bottom: 36px; }
-    #b-crouch { right: calc(96px + env(safe-area-inset-right)); bottom: 36px; }
-    #b-light { right: calc(24px + env(safe-area-inset-right)); bottom: 106px; }
-    #b-shoulder { right: calc(96px + env(safe-area-inset-right)); bottom: 106px; }
-    #b-quality { top: 10px; right: calc(14px + env(safe-area-inset-right)); width: 54px; height: 30px; border-radius: 15px; }
+    .btn.sm { width: 54px; height: 30px; border-radius: 15px; }
+    #b-fire { right: calc(26px + env(safe-area-inset-right)); bottom: 26px; width: 92px; height: 92px; background: rgba(150,30,20,.35); border-color: rgba(255,200,180,.5); font-size: 12px; }
+    #b-aim { right: calc(132px + env(safe-area-inset-right)); bottom: 34px; width: 62px; height: 62px; }
+    #b-reload { right: calc(34px + env(safe-area-inset-right)); bottom: 132px; width: 56px; height: 56px; }
+    #b-weapon { right: calc(106px + env(safe-area-inset-right)); bottom: 112px; width: 56px; height: 56px; }
+    #b-run { left: calc(20px + env(safe-area-inset-left)); bottom: 22px; width: 62px; height: 62px; }
+    #b-crouch { left: calc(92px + env(safe-area-inset-left)); bottom: 22px; width: 62px; height: 62px; }
+    #b-quality { top: 10px; right: calc(14px + env(safe-area-inset-right)); }
+    #b-light { top: 10px; right: calc(76px + env(safe-area-inset-right)); }
+    #b-shoulder { top: 10px; right: calc(138px + env(safe-area-inset-right)); }
+    #wpn { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); text-align: center; text-transform: uppercase; letter-spacing: .15em; text-shadow: 0 1px 4px #000; }
+    #wname { font-size: 10px; opacity: .6; } #ammo { font-size: 20px; font-weight: 600; letter-spacing: .08em; }
+    #cross { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; opacity: 0; }
+    #cross:before, #cross:after { content: ''; position: absolute; background: rgba(255,255,255,.85); box-shadow: 0 0 3px #000; }
+    #cross:before { left: 8px; top: 0; width: 2px; height: 18px; clip-path: polygon(0 0,100% 0,100% 30%,0 30%,0 70%,100% 70%,100% 100%,0 100%); }
+    #cross:after { top: 8px; left: 0; height: 2px; width: 18px; clip-path: polygon(0 0,30% 0,30% 100%,0 100%,70% 100%,70% 0,100% 0,100% 100%); }
+    #flash { position: absolute; inset: 0; background: radial-gradient(ellipse at 55% 60%, rgba(255,200,130,.55), rgba(255,160,80,.0) 70%); opacity: 0; }
     #loading { position: fixed; inset: 0; background: #000; display: flex; align-items: center; justify-content: center; color: #8a948f; font: 13px system-ui; letter-spacing: .3em; text-transform: uppercase; }
     #title { pointer-events: auto; position: absolute; top: 12px; left: 16px; font-size: 11px; letter-spacing: .25em; opacity: .45; text-transform: uppercase; }
     #stats { display: none; position: absolute; top: 34px; left: 16px; font: 11px monospace; opacity: .8; }
@@ -34,12 +46,18 @@
     <div id="vig"></div><div id="grain"></div>
     <div id="title">The Last Dead 2</div>
     <div id="stats"></div>
+    <div id="flash"></div><div id="cross"></div>
+    <div id="wpn"><div id="wname"></div><div id="ammo"></div></div>
     <div id="joy"><div id="knob"></div></div>
-    <div class="btn" id="b-quality">Auto</div>
-    <div class="btn" id="b-light">Luz</div>
-    <div class="btn" id="b-shoulder">Lado</div>
+    <div class="btn sm" id="b-quality">Auto</div>
+    <div class="btn sm" id="b-light">Luz</div>
+    <div class="btn sm" id="b-shoulder">Lado</div>
     <div class="btn" id="b-crouch">Agachar</div>
     <div class="btn" id="b-run">Correr</div>
+    <div class="btn" id="b-fire">Fuego</div>
+    <div class="btn" id="b-aim">Apuntar</div>
+    <div class="btn" id="b-reload">Recargar</div>
+    <div class="btn" id="b-weapon">Arma</div>
   </div>
   <div id="loading">Cargando</div>
   <script type="module" src="/src/main.js"></script>
