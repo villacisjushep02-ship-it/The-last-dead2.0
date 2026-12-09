@@ -33,7 +33,7 @@ export class Player {
           // ropa gastada: quita el naranja del modelo de ejemplo y lo lleva a gris-oliva
           o.material.onBeforeCompile = (sh) => {
             sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>',
-              '#include <map_fragment>\nfloat lum = dot(diffuseColor.rgb, vec3(0.299,0.587,0.114));\ndiffuseColor.rgb = mix(vec3(lum), diffuseColor.rgb, 0.2) * vec3(0.8, 0.88, 0.72);');
+              '#include <map_fragment>\nfloat lum = dot(diffuseColor.rgb, vec3(0.299,0.587,0.114));\ndiffuseColor.rgb = mix(vec3(lum), diffuseColor.rgb, 0.2) * vec3(0.40, 0.44, 0.34);');
           };
           o.material.customProgramCacheKey = () => 'worn-clothes';
           o.material.needsUpdate = true;

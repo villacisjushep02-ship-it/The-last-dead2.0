@@ -188,9 +188,9 @@ export async function createWorld({ scene, renderer, camera, A, tier, shot = fal
   }
 
   // ---------------- Rocas, árboles secos, troncos ----------------
-  const rockMat = new THREE.MeshLambertMaterial({ map: tex('textures/rock/diff.jpg', 1), vertexColors: true, color: 0xcfc8c0 });
+  const rockMat = new THREE.MeshLambertMaterial({ map: tex('textures/rock/diff.jpg', 1), vertexColors: true, color: 0xcfc8c0, emissive: 0x1d1a17 });
   const barkTex = tex('textures/bark/diff.jpg', 1);
-  const barkMat = new THREE.MeshLambertMaterial({ map: barkTex, vertexColors: true });
+  const barkMat = new THREE.MeshLambertMaterial({ map: barkTex, vertexColors: true, emissive: 0x15110d });
   function scatter(geo, mat, n, rMin, rMax, sMin, sMax, colR, opts = {}) {
     const mesh = new THREE.InstancedMesh(geo, mat, n);
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), s = new THREE.Vector3();

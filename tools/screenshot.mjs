@@ -13,7 +13,7 @@ const views = [
   'yaw=0&pz=8&phase=0.05',
   'yaw=0.9&pz=4&px=3&phase=0.05',
   'yaw=0&pz=-3&phase=0.3&anim=Walk',
-  'yaw=2.4&pz=6&px=-4&phase=0.9',
+  'yaw=2.4&pz=4&px=-7&phase=0.9',
   'yaw=0.5&pz=10&px=2&crouch=1&phase=0.05',
   'yaw=1.57&pz=8&crouch=1&phase=0.1',
   'yaw=1.57&pz=8&phase=0.1'
