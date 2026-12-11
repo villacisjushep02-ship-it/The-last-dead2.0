@@ -264,7 +264,7 @@ function frame(now) {
   const aw = survivor ? survivor.aimW : 0;
   camH += ((crouchOn ? 1.2 : 1.65) - camH) * Math.min(1, dt * 6);
   head.set(pp.x, pp.y + camH, pp.z);
-  const want = 3.0 - 0.8 * aw, sh = 0.8 - 0.1 * aw;
+  const want = (SHOT && params.has('dist') ? parseFloat(params.get('dist')) : 3.0) - 0.8 * aw, sh = SHOT && params.has('dist') ? 0 : 0.8 - 0.1 * aw;
   let dist = want;
   for (let s = 0.6; s <= want; s += 0.4) {
     const sx = head.x - f3.x * s + right.x * shoulder * sh * (s / want), sz = head.z - f3.z * s + right.z * shoulder * sh * (s / want);
