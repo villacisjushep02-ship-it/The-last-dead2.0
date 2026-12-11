@@ -63,6 +63,7 @@ function spline(rings, k) {
   out.push(rings[n - 1]); return out;
 }
 function lathe(rings, n, skin, o = {}) {
+  if (rings[0].y > rings[rings.length - 1].y) rings = rings.slice().reverse(); // anillos siempre de abajo hacia arriba (caras hacia afuera)
   if (o.k) rings = spline(rings, o.k);
   const wr = o.wr || 0, pos = [], col = [], si = [], sw = [], idx = [];
   const closed = !o.arc, segs = closed ? n : n + 1;
