@@ -20,6 +20,9 @@ const views = [
   'yaw=2.4&pz=4&px=-7&phase=0.9',
   'yaw=0.5&pz=10&px=2&crouch=1&phase=0.05&weapon=pistol&aim=1&rot=3.64',
   'yaw=0&pz=8&rot=4.71&weapon=fists&anim=punch&at=0.25&phase=0.1',
+  'yaw=0&pz=8&rot=4.71&anim=jump&at=0.62&weapon=pistol&phase=0.1',
+  'yaw=0&pz=8&rot=4.71&anim=jump&at=1.0&weapon=pistol&phase=0.1',
+  'yaw=0.5&pz=8&rot=0.3&pitch=0.15&weapon=rifle&phase=0.05&at=1.5',
   'yaw=0&pz=14&px=-10&pitch=0.25&phase=0.1'
 ];
 for (let i = 0; i < views.length; i++) {

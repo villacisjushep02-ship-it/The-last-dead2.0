@@ -47,6 +47,7 @@ modeBtn.addEventListener('click', () => {
 // ---------- Estado ----------
 let survivor = null, sfx = new Sfx(), shake = new Shake(), fx = null;
 let yaw = 0, pitch = -0.02, shoulder = 1, flashOn = true, runHold = false, crouchOn = false;
+let vy = 0, airborne = false, prevRot = 0, turnS = 0;
 let aimOn = false, aimT = 0, fireHold = false, cool = 0, wIdx = 0, screenFlash = 0, muzzleT = 0, recoilPitch = 0;
 const ammo = { pistol: { mag: 12, res: 48 }, rifle: { mag: 5, res: 20 } };
 const input = { jx: 0, jy: 0, key: { w: 0, a: 0, s: 0, d: 0 } };
@@ -96,6 +97,7 @@ tap('b-shoulder', () => { shoulder *= -1; });
 tap('b-crouch', () => { crouchOn = !crouchOn; $('b-crouch').classList.toggle('on', crouchOn); });
 tap('b-aim', () => { aimOn = !aimOn; $('b-aim').classList.toggle('on', aimOn); });
 tap('b-reload', () => doReload());
+tap('b-jump', () => doJump());
 tap('b-weapon', () => switchWeapon((wIdx + 1) % ORDER.length));
 const bRun = $('b-run');
 bRun.addEventListener('pointerdown', () => { runHold = true; bRun.classList.add('on'); });
@@ -112,6 +114,7 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'q') shoulder *= -1;
   if (e.key === 'c') { crouchOn = !crouchOn; $('b-crouch').classList.toggle('on', crouchOn); }
   if (e.key === 'r') doReload();
+  if (e.key === 'g') doJump();
   if (e.key === 'e') switchWeapon((wIdx + 1) % ORDER.length);
   if (e.key === ' ') fireHold = true;
   if (e.key === 'v') { aimOn = !aimOn; $('b-aim').classList.toggle('on', aimOn); }
@@ -133,6 +136,7 @@ function switchWeapon(i) {
   if (!survivor || survivor.atk) return;
   wIdx = i; survivor.setWeapon(wid()); cool = 0.4; sfx.click(1, 1300); hud();
 }
+function doJump() { if (survivor && !airborne && !survivor.atk) survivor.jump(); }
 function doReload() {
   const id = wid(), a = ammo[id], W = WEAPONS[id];
   if (!survivor || !a || survivor.busy || a.mag >= W.mag || a.res <= 0) return;
@@ -163,6 +167,8 @@ function tryFire() {
 }
 function onSurvivorEvent(n, a) {
   if (n === 'step') sfx.step(a.run, a.crouch);
+  else if (n === 'jumpgo') { crouchOn = false; $('b-crouch').classList.remove('on'); vy = 5.6; airborne = true; sfx.jump(); }
+  else if (n === 'land') { shake.add(0.1 + 0.22 * a); sfx.land(a); }
   else if (n === 'magout') sfx.magout();
   else if (n === 'magin') sfx.magin();
   else if (n === 'rack') sfx.rack();
@@ -232,10 +238,16 @@ function frame(now) {
     }
     speedNow = spd;
     if (aiming || (survivor.atk && (survivor.atk.type === 'swing' || survivor.atk.type === 'punch'))) targetRot = yaw + Math.PI;
-    pp.y += (groundH(pp.x, pp.z) - pp.y) * Math.min(1, dt * 14);
+    if (airborne) {
+      vy -= 15 * dt; pp.y += vy * dt;
+      const g = groundH(pp.x, pp.z);
+      if (pp.y <= g && vy < 0) { pp.y = g; airborne = false; }
+    } else pp.y += (groundH(pp.x, pp.z) - pp.y) * Math.min(1, dt * 14);
     const d = angDiff(targetRot, playerG.rotation.y);
     playerG.rotation.y += d * Math.min(1, dt * (aiming ? 16 : 10));
-    survivor.update(dt, { speed: spd, crouch: crouchOn ? 1 : 0, aim: aiming, pitch, aimRel: angDiff(yaw + Math.PI, playerG.rotation.y), back });
+    turnS += (angDiff(playerG.rotation.y, prevRot) / Math.max(dt, 1e-3) - turnS) * Math.min(1, dt * 10); prevRot = playerG.rotation.y;
+    survivor.update(dt, { speed: spd, crouch: crouchOn ? 1 : 0, aim: aiming, pitch, aimRel: angDiff(yaw + Math.PI, playerG.rotation.y), back, air: airborne, vy, turn: turnS });
+    if (!airborne) vy = 0;
     // retroceso de la mirada
     pitch = Math.min(0.95, pitch + recoilPitch); recoilPitch = 0;
     // luz de la boca
@@ -326,16 +338,19 @@ document.addEventListener('visibilitychange', () => {
     shotAnim = params.get('anim') || 'idle';
     const aimS = params.get('aim') === '1', spdS = shotAnim === 'run' ? 4.4 : shotAnim === 'walk' ? 1.7 : 0;
     const secs = parseFloat(params.get('at') ?? '1.2'), step = 1 / 30;
-    survivor.onEvent = (n) => { if (n === 'hit' || n === 'end') {} };
+    let sAir = false, sVy = 0, sY = 0;
+    survivor.onEvent = (n) => { if (n === 'jumpgo') { sVy = 5.6; sAir = true; } };
+    if (shotAnim === 'jump') survivor.jump();
     if (shotAnim === 'swing' || shotAnim === 'punch') survivor.melee();
     if (shotAnim === 'reload') survivor.reload(WEAPONS[wid()].reloadT || 1.8);
     if (shotAnim === 'fire') { survivor.fire(); muzzleT = 0.05; shake.add(0.5); }
     for (let k = 0; k < Math.round(secs / step); k++) {
-      survivor.update(step, { speed: spdS, crouch: crouchOn ? 1 : 0, aim: aimS || shotAnim === 'fire', pitch, aimRel: 0, back: false });
+      survivor.update(step, { speed: spdS, crouch: crouchOn ? 1 : 0, aim: aimS || shotAnim === 'fire', pitch, aimRel: 0, back: false, air: sAir, vy: sVy });
+      if (sAir) { sVy -= 15 * step; sY += sVy * step; if (sY <= 0 && sVy < 0) { sY = 0; sAir = false; } } else sVy = 0;
     }
     const fl = survivor.weapon && survivor.weapon.userData.flash; if (fl) fl.visible = shotAnim === 'fire';
     if (shotAnim === 'fire' && world) { world.muzzle.intensity = 38; survivor.root.updateMatrixWorld(true); survivor.weapon.userData.muzzle.getWorldPosition(world.muzzle.position); }
-    speedNow = spdS; shotFreeze = true;
+    playerG.position.y += sY; speedNow = spdS; shotFreeze = true;
     if (shotAnim === 'fire') survivor.rec = 1;
   } else {
     try { await renderer.compileAsync(scene, camera); } catch (e) {}

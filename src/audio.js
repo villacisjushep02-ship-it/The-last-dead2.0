@@ -66,6 +66,8 @@ export class Sfx {
     this.noise(t, 0.05, 'highpass', 3500, 2500, g * 0.35);
     if (run > 0.5) this.tone(t, 0.05, 90, 55, g * 0.7, 'sine');
   }
+  jump() { if (!this.ok) return; const t = this.now(); this.noise(t, 0.2, 'bandpass', 600, 1500, 0.18, 0.8); this.noise(t, 0.12, 'lowpass', 900, 300, 0.2, 1); this.tone(t, 0.1, 160, 90, 0.12, 'sine'); }
+  land(k = 0.6) { if (!this.ok) return; const t = this.now(), g = 0.35 + 0.5 * k; this.noise(t, 0.16, 'lowpass', 1200, 200, g, 1); this.noise(t, 0.08, 'highpass', 3000, 1800, g * 0.3); this.tone(t, 0.16, 110, 45, g * 0.9, 'sine'); this.noise(t + 0.06, 0.12, 'bandpass', 500, 300, 0.12 * k, 1); }
   wind() {
     const c = this.ctx, s = c.createBufferSource(); s.buffer = this.nb; s.loop = true;
     const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 380; f.Q.value = 0.6;

@@ -351,6 +351,120 @@ export async function createWorld({ scene, renderer, camera, A, tier, shot = fal
     colliders.push({ x: HOUSE.x + 1.7, z: HOUSE.z + hd + 1.6, r: 0.25, h: 2.6 }, { x: HOUSE.x - 1.7, z: HOUSE.z + hd + 1.6, r: 0.25, h: 2.6 });
   }
 
+  // ---------------- Props: coches abandonados, fogata, tienda, cerca, cajas, troncos ----------------
+  const fire = { sprites: [], light: null, x: -3.6, z: 3.2 };
+  {
+    const parts = [];
+    const place = (g, col, T, lx, ly, lz, ry = 0) => {
+      if (g.index) g = g.toNonIndexed();
+      g.rotateY(ry); g.translate(lx, ly, lz); g.rotateY(T.rot); g.translate(T.x, T.y, T.z);
+      const n = g.attributes.position.count, c = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) { const k = 0.9 + 0.2 * rnd(); c[i * 3] = col[0] * k; c[i * 3 + 1] = col[1] * k; c[i * 3 + 2] = col[2] * k; }
+      g.setAttribute('color', new THREE.BufferAttribute(c, 3)); g.deleteAttribute('uv'); parts.push(g);
+    };
+    const bx = (T, w, h, d, x, y, z, col, ry = 0, rz = 0) => { const g = new THREE.BoxGeometry(w, h, d); if (rz) g.rotateZ(rz); place(g, col, T, x, y, z, ry); };
+    const cy = (T, r, h, x, y, z, col, axis = 'y', seg = 10) => { const g = new THREE.CylinderGeometry(r, r, h, seg); if (axis === 'x') g.rotateZ(Math.PI / 2); else if (axis === 'z') g.rotateX(Math.PI / 2); place(g, col, T, x, y, z); };
+    const TT = (x, z, rot) => ({ x, z, rot, y: groundH(x, z) });
+
+    // Coche abandonado (X = largo)
+    const car = (x, z, rot, body, tilt = 0) => {
+      const T = TT(x, z, rot), glass = [0.03, 0.04, 0.05], rust = [0.2, 0.09, 0.05], tire = [0.03, 0.03, 0.03];
+      bx(T, 4.3, 0.62, 1.8, 0, 0.62, 0, body); bx(T, 1.1, 0.12, 1.7, 1.45, 0.96, 0, body, 0, -0.08); bx(T, 1.0, 0.1, 1.7, -1.6, 0.97, 0, body);
+      bx(T, 2.1, 0.6, 1.6, -0.15, 1.2, 0, body); bx(T, 1.9, 0.06, 1.55, -0.15, 1.52, 0, body);
+      bx(T, 1.98, 0.42, 1.64, -0.15, 1.22, 0, glass); bx(T, 0.06, 0.4, 1.5, 0.82, 1.2, 0, glass, 0, 0.5); bx(T, 0.06, 0.4, 1.5, -1.12, 1.2, 0, glass, 0, -0.5);
+      bx(T, 2.12, 0.1, 1.66, -0.15, 1.1, 0, body);
+      bx(T, 0.5, 0.1, 0.6, 0.3, 0.96, 0.9, rust, 0.3); bx(T, 0.7, 0.05, 0.9, -1.5, 1.0, -0.3, rust); bx(T, 1.6, 0.12, 0.04, 0, 0.45, 0.91, rust);
+      bx(T, 0.12, 0.2, 1.7, 2.18, 0.5, 0, [0.1, 0.1, 0.1]); bx(T, 0.12, 0.2, 1.7, -2.18, 0.5, 0, [0.1, 0.1, 0.1]);
+      bx(T, 0.06, 0.12, 0.3, 2.16, 0.78, 0.6, [0.5, 0.5, 0.4]); bx(T, 0.06, 0.12, 0.3, 2.16, 0.78, -0.6, [0.5, 0.5, 0.4]);
+      for (const [wx, wz] of [[1.4, 0.92], [1.4, -0.92], [-1.4, 0.92], [-1.4, -0.92]]) { cy(T, 0.36, 0.26, wx, 0.36 - (wx < 0 && wz > 0 ? 0.08 : 0), wz, tire, 'z', 12); cy(T, 0.18, 0.28, wx, 0.36 - (wx < 0 && wz > 0 ? 0.08 : 0), wz, [0.2, 0.2, 0.2], 'z', 8); }
+      for (const o of [-1.2, 0, 1.2]) colliders.push({ x: x + Math.cos(-rot) * o, z: z + Math.sin(-rot) * o, r: 0.95, h: 1.6 });
+    };
+    car(-10.5, 6.5, 0.35, [0.1, 0.16, 0.2]);
+    car(12, -13.5, -0.7, [0.18, 0.2, 0.1]);
+    car(-17, -14, 1.9, [0.2, 0.07, 0.05]);
+
+    // Tienda de campaña
+    {
+      const T = TT(-7.2, 1.2, 0); T.rot = 0.5;
+      const sh = new THREE.Shape(); sh.moveTo(-1.1, 0); sh.lineTo(1.1, 0); sh.lineTo(0, 1.35); sh.closePath();
+      const g = new THREE.ExtrudeGeometry(sh, { depth: 2.3, bevelEnabled: false }); g.translate(0, 0, -1.15); place(g, [0.2, 0.22, 0.11], T, 0, 0, 0);
+      bx(T, 0.9, 0.9, 0.06, 0, 0.45, 1.16, [0.02, 0.02, 0.02], 0, 0); bx(T, 0.06, 0.06, 2.4, 0, 1.36, 0, [0.1, 0.1, 0.08]);
+      colliders.push({ x: -7.2 + 0.5, z: 1.2 + 0.7, r: 0.9, h: 1.3 }, { x: -7.2 - 0.5, z: 1.2 - 0.7, r: 0.9, h: 1.3 });
+    }
+    // Fogata: piedras, troncos y cenizas
+    {
+      const T = TT(fire.x, fire.z, 0);
+      for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283; bx(T, 0.24, 0.17, 0.2, Math.cos(a) * 0.55, 0.08, Math.sin(a) * 0.55, [0.2, 0.19, 0.18], a); }
+      cy(T, 0.5, 0.03, 0, 0.02, 0, [0.02, 0.02, 0.02], 'y', 12);
+      for (let i = 0; i < 4; i++) { const a = i * 0.8 + 0.3; const g = new THREE.CylinderGeometry(0.07, 0.08, 0.8, 7); g.rotateZ(1.2); place(g, [0.16, 0.09, 0.05], T, 0, 0.18, 0, a); }
+      colliders.push({ x: fire.x, z: fire.z, r: 0.75, h: 0.5 });
+      // troncos para sentarse
+      for (const [dx, dz, a] of [[1.5, 0.5, 0.4], [-0.9, 1.4, 1.2], [0.2, -1.6, 2.6]]) { const g = new THREE.CylinderGeometry(0.2, 0.2, 1.1, 9); g.rotateZ(Math.PI / 2); place(g, [0.22, 0.14, 0.08], T, dx, 0.2, dz, a); colliders.push({ x: fire.x + dx, z: fire.z + dz, r: 0.5, h: 0.4 }); }
+    }
+    // Cerca de madera rota
+    for (let i = 0; i < 9; i++) {
+      const x = -15.5, z = -2 - i * 1.8, T = TT(x, z, 0), br = i === 3 || i === 6, tilt = br ? 0.5 : 0.04 * (rnd() - 0.5);
+      const g = new THREE.BoxGeometry(0.14, 1.35, 0.14); g.rotateZ(tilt); place(g, [0.26, 0.2, 0.15], T, 0, 0.65, 0);
+      if (i < 8 && !br && i !== 2 && i !== 5) { bx(T, 0.06, 0.12, 1.85, 0, 1.05, -0.9, [0.28, 0.22, 0.15], 0, 0.02); bx(T, 0.06, 0.12, 1.85, 0, 0.6, -0.9, [0.28, 0.22, 0.15]); }
+      colliders.push({ x, z, r: 0.16, h: 1.3 });
+    }
+    // Cajas, palé y tarp junto a la casa
+    {
+      const T = TT(5.6, -4.6, 0.3);
+      bx(T, 0.9, 0.9, 0.9, 0, 0.45, 0, [0.34, 0.24, 0.13]); bx(T, 0.9, 0.9, 0.9, 1.0, 0.45, 0.1, [0.3, 0.21, 0.11], 0.2); bx(T, 0.8, 0.8, 0.8, 0.4, 1.3, 0.05, [0.32, 0.22, 0.12], 0.5);
+      for (const [x, y] of [[0, 0.45], [1.0, 0.45]]) bx(T, 0.92, 0.07, 0.92, x, y, x * 0.1, [0.18, 0.12, 0.07]);
+      bx(T, 1.6, 0.05, 1.2, -1.4, 0.03, 0.6, [0.12, 0.2, 0.3], 0.3); // lona azul
+      colliders.push({ x: 5.6, z: -4.6, r: 0.75, h: 1.7 }, { x: 6.5, z: -4.6, r: 0.7, h: 0.9 });
+    }
+    // Pila de leña pegada a la casa
+    {
+      const T = TT(-4.2, -6.4, Math.PI / 2);
+      for (let r = 0; r < 3; r++) for (let i = 0; i < 5 - r; i++) { const g = new THREE.CylinderGeometry(0.11, 0.11, 1.2, 7); g.rotateX(Math.PI / 2); place(g, [0.28, 0.18, 0.09], T, (i - (4 - r) / 2) * 0.23, 0.12 + r * 0.2, 0); }
+      bx(T, 1.3, 0.04, 0.05, 0, 0.6, 0.3, [0.2, 0.13, 0.07]);
+      colliders.push({ x: -4.4, z: -6.4, r: 0.8, h: 0.7 });
+    }
+    // Llantas, conos, señal de tráfico y bidón
+    {
+      const T0 = TT(-9.2, 8.8, 0);
+      for (let i = 0; i < 3; i++) cy(T0, 0.34, 0.2, 0.02 * i, 0.1 + i * 0.2, 0.03 * i, [0.03, 0.03, 0.03], 'y', 12);
+      colliders.push({ x: -9.2, z: 8.8, r: 0.4, h: 0.7 });
+      for (const [x, z] of [[-6.5, 8.2], [-7.4, 9.6], [-5.5, 10.4]]) { const T = TT(x, z, 0); const g = new THREE.ConeGeometry(0.15, 0.55, 8); place(g, [0.5, 0.12, 0.04], T, 0, 0.28, 0); bx(T, 0.34, 0.04, 0.34, 0, 0.02, 0, [0.05, 0.05, 0.05]); }
+      const S = TT(8.5, 4.5, -0.4); cy(S, 0.035, 2.4, 0, 1.2, 0, [0.15, 0.15, 0.15], 'y', 6); bx(S, 0.05, 0.6, 0.6, 0, 2.2, 0, [0.4, 0.07, 0.05], 0, 0); bx(S, 0.06, 0.3, 0.3, 0.01, 2.2, 0, [0.55, 0.52, 0.48]);
+      colliders.push({ x: 8.5, z: 4.5, r: 0.12, h: 2.5 });
+      const B = TT(7.4, 5.6, 0); cy(B, 0.2, 0.55, 0, 0.28, 0, [0.5, 0.08, 0.05], 'y', 9);
+      colliders.push({ x: 7.4, z: 5.6, r: 0.25, h: 0.55 });
+    }
+    // Porche: mesa, silla, linterna
+    {
+      const T = TT(HOUSE.x, HOUSE.z + HOUSE.hd + 1.2, 0), y0 = 0.25;
+      bx(T, 0.8, 0.05, 0.55, -1.1, y0 + 0.7, 0, [0.28, 0.2, 0.12]); for (const [x, z] of [[-1.4, -0.2], [-0.8, -0.2], [-1.4, 0.2], [-0.8, 0.2]]) bx(T, 0.05, 0.7, 0.05, x, y0 + 0.35, z, [0.22, 0.15, 0.09]);
+      bx(T, 0.45, 0.05, 0.45, 0.4, y0 + 0.45, 0.2, [0.25, 0.18, 0.1], 0.4); bx(T, 0.45, 0.5, 0.05, 0.4, y0 + 0.7, 0.42, [0.25, 0.18, 0.1], 0.4);
+      for (const [x, z] of [[0.2, 0.0], [0.6, 0.0], [0.2, 0.4], [0.6, 0.4]]) bx(T, 0.04, 0.45, 0.04, x, y0 + 0.22, z, [0.2, 0.14, 0.08]);
+      bx(T, 0.18, 0.24, 0.18, -1.1, y0 + 0.85, 0, [0.12, 0.1, 0.08]);
+    }
+    const mesh = new THREE.Mesh(mergeGeometries(parts), new THREE.MeshLambertMaterial({ vertexColors: true, emissive: 0x100c08 }));
+    mesh.castShadow = mesh.receiveShadow = true; scene.add(mesh);
+
+    // Llamas y luz de la fogata
+    const fl = document.createElement('canvas'); fl.width = 64; fl.height = 128;
+    { const x = fl.getContext('2d'), g = x.createRadialGradient(32, 90, 2, 32, 80, 52); g.addColorStop(0, 'rgba(255,250,200,1)'); g.addColorStop(0.3, 'rgba(255,170,60,.85)'); g.addColorStop(0.7, 'rgba(220,70,10,.3)'); g.addColorStop(1, 'rgba(120,20,0,0)');
+      x.fillStyle = g; x.beginPath(); x.moveTo(32, 2); x.bezierCurveTo(60, 50, 62, 90, 32, 126); x.bezierCurveTo(2, 90, 4, 50, 32, 2); x.fill(); }
+    const flameTex = new THREE.CanvasTexture(fl); flameTex.colorSpace = THREE.SRGBColorSpace;
+    const gy = groundH(fire.x, fire.z);
+    for (let i = 0; i < 4; i++) {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.9 }));
+      sp.position.set(fire.x + (i - 1.5) * 0.12, gy + 0.45, fire.z + (i % 2 ? 0.08 : -0.08)); sp.userData.k = i; scene.add(sp); fire.sprites.push(sp);
+    }
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff7a2a, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.55 }));
+    halo.scale.set(5.5, 5.5, 1); halo.position.set(fire.x, gy + 0.7, fire.z); scene.add(halo); fire.halo = halo;
+    fire.light = new THREE.PointLight(0xff8a3a, 20, 16, 1.7); fire.light.position.set(fire.x, gy + 0.9, fire.z); scene.add(fire.light);
+    // farol del porche
+    for (const [x, y, z] of [[HOUSE.x - 1.1, 1.5, HOUSE.z + HOUSE.hd + 1.2]]) {
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffb060, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.7 }));
+      s.scale.set(1.6, 1.6, 1); s.position.set(x, y, z); scene.add(s); glows.push(s);
+    }
+  }
+
   // ---------------- Esporas flotantes ----------------
   const SP = cfg.spores, spores = new Float32Array(SP * 3);
   for (let i = 0; i < SP; i++) { spores[i * 3] = (rnd() - 0.5) * 24; spores[i * 3 + 1] = 0.3 + rnd() * 5; spores[i * 3 + 2] = (rnd() - 0.5) * 24; }
@@ -407,6 +521,10 @@ export async function createWorld({ scene, renderer, camera, A, tier, shot = fal
     flash.position.copy(player).setY(player.y + 1.55);
     flash.target.position.copy(flash.position).addScaledVector(flashDir, 12);
 
+    // fogata: llamas ondulantes y luz parpadeante
+    const ff = 0.8 + Math.sin(t * 13) * 0.1 + Math.sin(t * 29 + 1) * 0.07 + Math.sin(t * 7.3) * 0.08;
+    fire.sprites.forEach((sp, i) => { const w = 0.5 + 0.2 * Math.sin(t * 9 + i * 2), h = 0.9 + 0.5 * Math.sin(t * 11 + i * 1.7) * 0.5 + i * 0.05; sp.scale.set(w, h, 1); sp.position.y = groundH(fire.x, fire.z) + 0.3 + h * 0.45; sp.material.opacity = 0.65 + 0.3 * Math.sin(t * 15 + i); });
+    fire.light.intensity = 17 * ff * (0.8 + phase * 0.6); fire.halo.material.opacity = (0.3 + 0.25 * phase) * ff;
     const f = 0.85 + Math.sin(t * 8) * 0.08 + Math.sin(t * 21) * 0.05;
     glows.forEach((g, i) => { g.material.opacity = 0.75 * f * (1 - phase * 0.1) + Math.sin(t * 3 + i) * 0.03; });
 
