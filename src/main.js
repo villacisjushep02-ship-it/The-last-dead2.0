@@ -229,7 +229,7 @@ function frame(now) {
     if (mag > 0.08) {
       mv.copy(fwd).multiplyScalar(jy).addScaledVector(right, jx).normalize();
       const run = !crouchOn && !aiming && (runHold || mag > 0.85);
-      spd = crouchOn ? 1.25 : aiming ? 1.35 : run ? 4.4 : 1.7 * Math.max(0.6, mag);
+      spd = crouchOn ? 1.0 : aiming ? 1.35 : run ? 3.9 : 1.7 * Math.max(0.6, mag);
       if (survivor.atk && survivor.atk.type !== 'bolt') spd *= 0.55;
       pp.addScaledVector(mv, spd * dt);
       collide(pp);
