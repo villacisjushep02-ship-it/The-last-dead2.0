@@ -1,0 +1,27 @@
+name: Discover mocap
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buscar mocap
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out
+          {
+          echo "== repos cmu bvh"; gh api "search/repositories?q=cmu+mocap+bvh&per_page=15" --jq '.items[]|[.full_name,.size,.license.spdx_id,.description]|@tsv' || true
+          echo "== repos mixamo glb animations"; gh api "search/repositories?q=mixamo+animations+gltf&per_page=10" --jq '.items[]|[.full_name,.size,.license.spdx_id,.description]|@tsv' || true
+          echo "== repos bvh walk"; gh api "search/repositories?q=bvh+motion+capture+walk+run+dataset&per_page=10" --jq '.items[]|[.full_name,.size,.license.spdx_id,.description]|@tsv' || true
+          echo "== code bvh"; gh api "search/code?q=extension:bvh+Hips+LeftUpLeg&per_page=10" --jq '.items[]|[.repository.full_name,.path]|@tsv' || true
+          } > out/discover.txt 2>&1
+          cat out/discover.txt
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git checkout -b discover; git add -f out; git commit -m discover; git push -f origin discover
