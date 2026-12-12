@@ -1,0 +1,264 @@
+== root
+README.md
+READMEFIRST.txt
+cmu-mocap-index-spreadsheet.ods
+cmu-mocap-index-spreadsheet.xls
+cmu-mocap-index-text.rtf
+cmu-mocap-index-text.txt
+data
+== readme
+# cmu-mocap
+
+This is a copy of the CMU mocap dataset in bvh format, as ported by Bruce Hahne and made available at https://sites.google.com/a/cgspeed.com/cgspeed/motion-capture/cmu-bvh-conversion
+
+### Why?
+
+I just though it would be quite convenient to have the data available through http requests on github.
+
+### Can I use this data?
+
+AFAIK, yes. Check `READMEFIRST.txt` for the actual text where both CMU and Bruce (the person that ported these sequences) say that you can do whatever you want with the data.
+== xia
+normal.bvh
+proud.bvh
+== subject 16
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+			 Subject #16 (run, jump, walk) file index 
+		 1 jump tvd c3d amc mpg Animated 120 Feedback 2 jump tvd c3d amc mpg Animated 120 Feedback 3 high jump tvd c3d amc mpg Animated 120 Feedback 4 high jump tvd c3d amc mpg Animated 120 Feedback 5 forward jump tvd c3d amc mpg Animated 120 Feedback 6 forward jump tvd c3d amc mpg Animated 120 Feedback 7 forward jump tvd c3d amc mpg Animated 120 Feedback 8 run/jog, sudden stop tvd c3d amc mpg Animated 120 Feedback 9 forward jump tvd c3d amc mpg Animated 120 Feedback 10 forward jump tvd c3d amc mpg Animated 120 Feedback 11 walk, veer left tvd c3d amc mpg Animated 120 Feedback 12 walk, veer left tvd c3d amc mpg Animated 120 Feedback 13 walk, veer right tvd c3d amc mpg Animated 120 Feedback 14 walk, veer right tvd c3d amc mpg Animated 120 Feedback 15 walk tvd c3d amc mpg Animated 120 Feedback 16 walk tvd c3d amc mpg Animated 120 Feedback 17 walk, 90-degree left turn tvd c3d amc mpg Animated 120 Feedback 18 walk, 90-degree left turn tvd c3d amc mpg Animated 120 Feedback 19 walk, 90-degree right turn tvd c3d amc mpg Animated 120 Feedback 20 walk, 90-degree right turn tvd c3d amc mpg Animated 120 Feedback 21 walk tvd c3d amc mpg Animated 120 Feedback 22 walk tvd c3d amc mpg Animated 120 Feedback 23 walk, veer left tvd c3d amc mpg Animated 120 Feedback 24 walk, veer left tvd c3d amc mpg Animated 120 Feedback 25 walk, veer right tvd c3d amc mpg Animated 120 Feedback 26 walk, veer right tvd c3d amc mpg Animated 120 Feedback 27 walk, 90-degree left turn tvd c3d amc mpg Animated 120 Feedback 28 walk, 90-degree left turn tvd c3d amc mpg Animated 120 Feedback 29 walk, 90-degree right turn tvd c3d amc mpg Animated 120 Feedback 30 walk, 90-degree right turn tvd c3d amc mpg Animated 120 Feedback 31 walk tvd c3d amc mpg Animated 120 Feedback 32 walk tvd c3d amc mpg Animated 120 Feedback 33 slow walk, stop tvd c3d amc mpg Animated 120 Feedback 34 slow walk, stop tvd c3d amc mpg Animated 120 Feedback 35 run/jog tvd c3d amc mpg Animated 120 Feedback 36 run/jog tvd c3d amc mpg Animated 120 Feedback 37 run/jog, veer left tvd c3d amc mpg Animated 120 Feedback 38 run/jog, veer left tvd c3d amc mpg Animated 120 Feedback 39 run/jog, veer right tvd c3d amc mpg Animated 120 Feedback 40 run/jog, veer right tvd c3d amc mpg Animated 120 Feedback 41 run/jog, 90-degree left turn tvd c3d amc mpg Animated 120 Feedback 42 run/jog, 90-degree left turn tvd c3d amc mpg Animated 120 Feedback 43 run/jog, 90-degree right turn tvd c3d amc mpg Animated 120 Feedback 44 run/jog, 90-degree right turn tvd c3d amc mpg Animated 120 Feedback 45 run/jog tvd c3d amc mpg Animated 120 Feedback 46 run/jog tvd c3d amc mpg Animated 120 Feedback 47 walk tvd c3d amc mpg Animated 120 Feedback 48 run, veer left tvd c3d amc mpg Animated 120 Feedback 49 run, veer right tvd c3d amc mpg Animated 120 Feedback 50 run, veer right tvd c3d amc mpg Animated 120 Feedback 51 run, 90-degree left turn tvd c3d amc mpg Animated 120 Feedback 52 run, 90-degree left turn tvd c3d amc mpg Animated 120 Feedback 53 run, 90-degree right turn tvd c3d amc mpg Animated 120 Feedback 54 run, 90-degree right turn tvd c3d amc mpg Animated 120 Feedback 55 run tvd c3d amc mpg Animated 120 Feedback 56 run/jog tvd c3d amc mpg Animated 120 Feedback 57 run/jog, sudden stop tvd c3d amc mpg Animated 120 Feedback 58 walk tvd c3d amc mpg Animated 120 Feedback 
+== subject 35
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+			 Subject #35 (walk, run) file index 
+		 1 walk tvd c3d amc mpg Animated 120 Feedback 2 walk tvd c3d amc mpg Animated 120 Feedback 3 walk tvd c3d amc mpg Animated 120 Feedback 4 walk tvd c3d amc mpg Animated 120 Feedback 5 walk tvd c3d amc mpg Animated 120 Feedback 6 walk tvd c3d amc mpg Animated 120 Feedback 7 walk tvd c3d amc mpg Animated 120 Feedback 8 walk tvd c3d amc mpg Animated 120 Feedback 9 walk tvd c3d amc mpg Animated 120 Feedback 10 walk tvd c3d amc mpg Animated 120 Feedback 11 walk tvd c3d amc mpg Animated 120 Feedback 12 walk tvd c3d amc mpg Animated 120 Feedback 13 walk tvd c3d amc mpg Animated 120 Feedback 14 walk tvd c3d amc mpg Animated 120 Feedback 15 walk tvd c3d amc mpg Animated 120 Feedback 16 walk tvd c3d amc mpg Animated 120 Feedback 17 run/jog tvd c3d amc mpg Animated 120 Feedback 18 run/jog tvd c3d amc mpg Animated 120 Feedback 19 run/jog tvd c3d amc mpg Animated 120 Feedback 20 run/jog tvd c3d amc mpg Animated 120 Feedback 21 run/jog tvd c3d amc mpg Animated 120 Feedback 22 run/jog tvd c3d amc mpg Animated 120 Feedback 23 run/jog tvd c3d amc mpg Animated 120 Feedback 24 run/jog tvd c3d amc mpg Animated 120 Feedback 25 run/jog tvd c3d amc mpg Animated 120 Feedback 26 run/jog tvd c3d amc mpg Animated 120 Feedback 27 navigate around obstacles tvd c3d amc mpg Animated 120 Feedback 28 walk tvd c3d amc mpg Animated 120 Feedback 29 walk tvd c3d amc mpg Animated 120 Feedback 30 walk tvd c3d amc mpg Animated 120 Feedback 31 walk tvd c3d amc mpg Animated 120 Feedback 32 walk tvd c3d amc mpg Animated 120 Feedback 33 walk tvd c3d amc mpg Animated 120 Feedback 34 walk tvd c3d amc mpg Animated 120 Feedback 
+== subject 38
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+			 Subject #38 (walk, run) file index 
+		 1 walk tvd c3d amc mpg Animated 120 Feedback 2 walk tvd c3d amc mpg Animated 120 Feedback 3 run around in a circle tvd c3d amc mpg Animated 120 Feedback 4 walk around, frequent turns, cyclic walk along a line tvd c3d amc mpg Animated 120 Feedback 
+== subject 91
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+			 Subject #91 (walks and turns) file index 
+		 1 Walk digital figure eight tvd c3d amc Animated 120 Feedback 2 WalkStraight
+ tvd c3d amc Animated 120 Feedback 3 Walk figure eight tvd c3d amc Animated 120 Feedback 4 Walking tvd c3d amc Animated 120 Feedback 5 Mummy Walk tvd c3d amc Animated 120 Feedback 6 Motorcycle Pose tvd c3d amc Animated 120 Feedback 7 mummy8
+ tvd c3d amc Animated 120 Feedback 9 DrunkWalk
+ tvd c3d amc Animated 120 Feedback 10 SlowWalk
+ tvd c3d amc Animated 120 Feedback 11 LavishWalk
+ tvd c3d amc Animated 120 Feedback 12 TooCoolWalk
+ tvd c3d amc Animated 120 Feedback 13 SadWalk
+ tvd c3d amc Animated 120 Feedback 14 DepressedWalk
+ tvd c3d amc Animated 120 Feedback 15 ClumsyWalk
+ tvd c3d amc Animated 120 Feedback 16 Limp
+ tvd c3d amc Animated 120 Feedback 17 QuickWalk
+ tvd c3d amc Animated 120 Feedback 18 CarefulWalk LookingAround
+ tvd c3d amc Animated 120 Feedback 20 ShyWalk
+ tvd c3d amc Animated 120 Feedback 21 acheyWalk
+ tvd c3d amc Animated 120 Feedback 22 CasualQuickWalk
+ tvd c3d amc Animated 120 Feedback 23 CoolWalk
+ tvd c3d amc Animated 120 Feedback 24 HurtLegWalk
+ tvd c3d amc Animated 120 Feedback 25 DragBadLegWalk
+ tvd c3d amc Animated 120 Feedback 26 HurtStomachWalk
+ tvd c3d amc Animated 120 Feedback 27 SlowWalk
+ tvd c3d amc Animated 120 Feedback 28 GhettoWalk
+ tvd c3d amc Animated 120 Feedback 29 NormalWalk
+ tvd c3d amc Animated 120 Feedback 30 SexyWalk
+ tvd c3d amc Animated 120 Feedback 31 NormalWalk
+ tvd c3d amc Animated 120 Feedback 32 ScaredWalk
+ tvd c3d amc Animated 120 Feedback 33 MachoWalk
+ tvd c3d amc Animated 120 Feedback 34 NormalWalk
+ tvd c3d amc Animated 120 Feedback 35 TrafficWalk
+== subject 143
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+		 1 Run tvd c3d amc Animated 120 Feedback 2 Run to Stop tvd c3d amc Animated 120 Feedback 3 Start to Run tvd c3d amc Animated 120 Feedback 4 Run Figure 8 tvd c3d amc Animated 120 Feedback 5 Jumping Distances tvd c3d amc Animated 120 Feedback 6 Jumping Heights tvd c3d amc Animated 120 Feedback 7 Jumping Sideways tvd c3d amc Animated 120 Feedback 8 Jumping Twists tvd c3d amc Animated 120 Feedback 9 Jumping Twists tvd c3d amc Animated 120 Feedback 10 Walk And Pick up Tool Box tvd c3d amc Animated 120 Feedback 11 Walk And Pick up Box tvd c3d amc Animated 120 Feedback 12 Walk And Pick up Toolbox tvd c3d amc Animated 120 Feedback 13 Walk and Pick up Laundry Basket tvd c3d amc Animated 120 Feedback 14 Walk And Step Over tvd c3d amc Animated 120 Feedback 15 Walk And Step Over tvd c3d amc Animated 120 Feedback 16 Walk And Step Over tvd c3d amc Animated 120 Feedback 17 Walk Up Stairs And Over tvd c3d amc Animated 120 Feedback 18 Sit Down And Get Up tvd c3d amc Animated 120 Feedback 19 Sit On Stool And Get Up tvd c3d amc Animated 120 Feedback 20 Catch And Throw tvd c3d amc Animated 120 Feedback 21 Range Of Motion tvd c3d amc Animated 120 Feedback 22 Catch And Throw Football tvd c3d amc Animated 120 Feedback 23 Punching tvd c3d amc Animated 120 Feedback 24 Kicking tvd c3d amc Animated 120 Feedback 25 Waving tvd c3d amc Animated 120 Feedback 26 Washing Window tvd c3d amc Animated 120 Feedback 27 Washing Window tvd c3d amc Animated 120 Feedback 28 Sweeping, Push Broom tvd c3d amc Animated 120 Feedback 29 Pacing tvd c3d amc Animated 120 Feedback 30 Stretch And Yawn tvd c3d amc Animated 120 Feedback 31 Hopscotch tvd c3d amc Animated 120 Feedback 32 Walk tvd c3d amc Animated 120 Feedback 33 Peek A Boo tvd c3d amc Animated 120 Feedback 34 Chicken Dance tvd c3d amc Animated 120 Feedback 35 Macarena Dance tvd c3d amc Animated 120 Feedback 36 Airplane tvd c3d amc Animated 120 Feedback 37 Climb Up And Down Ladder tvd c3d amc Animated 120 Feedback 38 Walk Digital 8 tvd c3d amc Animated 120 Feedback 39 Walk Backwards tvd c3d amc Animated 120 Feedback 40 Walk Sideways tvd c3d amc Animated 120 Feedback 41 Sneak tvd c3d amc Animated 120 Feedback 42 Run tvd c3d amc Animated 120 Feedback 
+== subject 90
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+ tvd c3d amc Animated 120 Feedback 5 jump kick
+ tvd c3d amc Animated 120 Feedback 6 jump kick
+ tvd c3d amc Animated 120 Feedback 7 jump kick
+ tvd c3d amc Animated 120 Feedback 22 straight walk
+ tvd c3d amc Animated 120 Feedback 23 straight walk
+ tvd c3d amc Animated 120 Feedback 25 fwd ball walk
+ tvd c3d amc Animated 120 Feedback 26 fwd ball walk
+ tvd c3d amc Animated 120 Feedback 27 bwk ball walk
+ tvd c3d amc Animated 120 Feedback 32 moonwalk
+== subject 37
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+			 Subject #37 (walk) file index 
+		 1 slow walk tvd c3d amc mpg Animated 120 Feedback 
+== subject 139
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+			 Subject #139 (Action Walks, sneaking, wounded, looking around) file index 
+		 1 Looking Around tvd c3d amc Animated 120 Feedback 2 Shifting Weight tvd c3d amc Animated 120 Feedback 3 Looking Around tvd c3d amc Animated 120 Feedback 4 Looking Around tvd c3d amc Animated 120 Feedback 5 Pulling a Gun tvd c3d amc Animated 120 Feedback 6 Poking Around On The Ground tvd c3d amc Animated 120 Feedback 7 Poking Around On The Ground tvd c3d amc Animated 120 Feedback 8 Poking Around On The Ground tvd c3d amc Animated 120 Feedback 9 Ducking tvd c3d amc Animated 120 Feedback 10 Run tvd c3d amc Animated 120 Feedback 11 Run To Sneak tvd c3d amc Animated 120 Feedback 12 Run in Circles tvd c3d amc Animated 120 Feedback 13 Run in Circles tvd c3d amc Animated 120 Feedback 14 Sneak Sideways tvd c3d amc Animated 120 Feedback 15 Sneak Sideways tvd c3d amc Animated 120 Feedback 16 Get Up From Ground tvd c3d amc Animated 120 Feedback 17 Get Up From Ground tvd c3d amc Animated 120 Feedback 18 Get Up From Ground Laying on Back tvd c3d amc Animated 120 Feedback 19 Walk Wounded Leg tvd c3d amc Animated 120 Feedback 20 Walk Wounded Leg tvd c3d amc Animated 120 Feedback 21 Range Of Motion tvd c3d amc Animated 120 Feedback 22 Walk Wounded Leg tvd c3d amc Animated 120 Feedback 23 Walk Wounded Leg tvd c3d amc Animated 120 Feedback 24 Walk Wounded Leg tvd c3d amc Animated 120 Feedback 25 Giving Directions tvd c3d amc Animated 120 Feedback 26 Looking Around tvd c3d amc Animated 120 Feedback 27 Looking Around tvd c3d amc Animated 120 Feedback 28 Walking tvd c3d amc Animated 120 Feedback 29 Sneaking tvd c3d amc Animated 120 Feedback 30 Walking tvd c3d amc Animated 120 Feedback 31 Sneaking tvd c3d amc Animated 120 Feedback 32 Sneaking tvd c3d amc Animated 120 Feedback 33 Sneaking tvd c3d amc Animated 120 Feedback 34 Sneaking tvd c3d amc Animated 120 Feedback 
+== subject 69
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+			 Subject #69 (walking) file index 
+		 1 walk forward amc Animated 120 Feedback 2 walk forward amc Animated 120 Feedback 3 walk forward amc Animated 120 Feedback 4 walk forward amc Animated 120 Feedback 5 walk forward amc Animated 120 Feedback 6 walk and turn (repeated) amc Animated 120 Feedback 7 walk and turn (repeated) amc Animated 120 Feedback 8 walk and turn (repeated) amc Animated 120 Feedback 9 walk and turn (repeated) amc Animated 120 Feedback 10 walk and turn (repeated) amc Animated 120 Feedback 11 walk and turn (repeated) amc Animated 120 Feedback 12 walk and turn both directions (repeated) amc Animated 120 Feedback 13 walk, turn in place (repeated) amc Animated 120 Feedback 14 walk, turn in place (repeated) amc Animated 120 Feedback 15 walk, turn in place (repeated) amc Animated 120 Feedback 16 turn in place amc Animated 120 Feedback 17 turn in place amc Animated 120 Feedback 18 turn in place (opposite direction) amc Animated 120 Feedback 19 turn in place (opposite direction) amc Animated 120 Feedback 20 walk forward 90 degree right turn amc Animated 120 Feedback 21 walk forward 90 degree right turn amc Animated 120 Feedback 22 walk forward 90 degree right turn amc Animated 120 Feedback 23 walk forward 90 degree right turn amc Animated 120 Feedback 24 walk forward 90 degree left turn amc Animated 120 Feedback 25 walk forward 90 degree left turn amc Animated 120 Feedback 26 walk forward 90 degree left turn amc Animated 120 Feedback 27 walk forward 90 degree left turn amc Animated 120 Feedback 28 walk forward 90 degree smooth right turn amc Animated 120 Feedback 29 walk forward 90 degree smooth right turn amc Animated 120 Feedback 30 walk forward 90 degree smooth right turn amc Animated 120 Feedback 31 walk forward 90 degree smooth left turn amc Animated 120 Feedback 32 walk forward 90 degree smooth left turn amc Animated 120 Feedback 33 walk forward 90 degree smooth left turn amc Animated 120 Feedback 34 walk backwards and turn amc Animated 120 Feedback 35 walk backwards and turn amc Animated 120 Feedback 36 walk backwards and turn amc Animated 120 Feedback 37 walk backwards and turn amc Animated 120 Feedback 38 walk backwards and turn (repeated) amc Animated 120 Feedback 39 walk backward, turn in place amc Animated 120 Feedback 40 walk backward, turn in place amc Animated 120 Feedback 41 walk backward, turn in place amc Animated 120 Feedback 42 walk sideways and turn (repeated) amc Animated 120 Feedback 43 walk sideways and turn (repeated) amc Animated 120 Feedback 44 walk sideways and turn (repeated) amc Animated 120 Feedback 45 walk sideways and turn (repeated) amc Animated 120 Feedback 46 walk sideways and turn (repeated) amc Animated 120 Feedback 47 walk sideways and turn (repeated) amc Animated 120 Feedback 48 walk sideways and turn (opposite direction) amc Animated 120 Feedback 49 walk sideways and turn (opposite direction) amc Animated 120 Feedback 50 walk sideways and backwards amc Animated 120 Feedback 51 walk backwards and turn amc Animated 120 Feedback 52 walk backwards and turn amc Animated 120 Feedback 53 walk backwards and turn amc Animated 120 Feedback 54 walk backwards and turn amc Animated 120 Feedback 55 walk backwards and turn amc Animated 120 Feedback 56 walk sideways and turn (opposite direction) amc Animated 120 Feedback 57 walk sideways and turn (opposite direction) amc Animated 120 Feedback 58 walk sideways and turn (opposite direction) amc Animated 120 Feedback 59 walk sideways and turn amc Animated 120 Feedback 60 walk sideways and turn amc Animated 120 Feedback 61 walk sideways and turn amc Animated 120 Feedback 62 walk sideways and turn (opposite direction) amc Animated 120 Feedback 63 walk sideways and turn (opposite direction) amc Animated 120 Feedback 64 walk sideways and turn (opposite direction) amc Animated 120 Feedback 65 walk sideways and turn amc Animated 120 Feedback 66 walk sideways and turn amc Animated 120 Feedback 67 walk sideways and turn amc Animated 120 Feedback 68 walk forward and pick up object, set down object amc Animated 120 Feedback 69 walk forward and pick up object, carry back object amc Animated 120 Feedback 70 walk up to object, squat, pick up object, set down in another place. amc Animated 120 Feedback 71 walk up to object, squat, pick up object, set down in another place amc Animated 120 Feedback 72 walk up to object, pick up object, set down in another place amc Animated 120 Feedback 73 walk up to object, lean over, pick up object, set down in another place amc Animated 120 Feedback 74 walk up to object, lean over, pick up object, set down in another place amc Animated 120 Feedback 75 walk up to object, squat, pick up object, set down in another place amc Animated 120 Feedback 
+== subject 75
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+			 Subject #75 (jumps; hopscotch; sits) file index 
+		 1 run jump
+ tvd c3d amc mpg Animated 60 Feedback 2 run jump
+ tvd c3d amc mpg Animated 60 Feedback 3 run jump
+ tvd c3d amc mpg Animated 60 Feedback 4 wide leg run
+ tvd c3d amc mpg Animated 60 Feedback 5 cross leg run
+ tvd c3d amc mpg Animated 60 Feedback 6 180 jump
+ tvd c3d amc mpg Animated 60 Feedback 7 angle jumps
+ tvd c3d amc mpg Animated 60 Feedback 8 360 jumps
+ tvd c3d amc mpg Animated 60 Feedback 9 360 jump
+ tvd c3d amc mpg Animated 60 Feedback 10 2 jump
+ tvd c3d amc mpg Animated 60 Feedback 11 2 jump
+ tvd c3d amc mpg Animated 60 Feedback 12 box jump
+ tvd c3d amc mpg Animated 60 Feedback 15 long jumps
+ tvd c3d amc mpg Animated 60 Feedback 16 jump kick
+== subject 77
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+		 1 looking around tvd c3d amc Animated 60 Feedback 2 standing tvd c3d amc Animated 60 Feedback 3 ready stance tvd c3d amc Animated 60 Feedback 4 Looking around tvd c3d amc Animated 60 Feedback 5 look around with flashlight tvd c3d amc Animated 60 Feedback 6 searching ground tvd c3d amc Animated 60 Feedback 7 poking ground tvd c3d amc Animated 60 Feedback 8 investigating thing on ground with two hands tvd c3d amc Animated 60 Feedback 9 duck to avoid flying object tvd c3d amc Animated 60 Feedback 10 careful run tvd c3d amc Animated 60 Feedback 11 careful run tvd c3d amc Animated 60 Feedback 12 careful run in circle tvd c3d amc Animated 60 Feedback 13 careful run in figure eight tvd c3d amc Animated 60 Feedback 14 careful creeping tvd c3d amc Animated 60 Feedback 15 careful creeping tvd c3d amc Animated 60 Feedback 16 laying down, getting up, careful ready pose tvd c3d amc Animated 60 Feedback 17 laying down, getting up, careful ready pose tvd c3d amc Animated 60 Feedback 18 laying down on back, getting up, careful ready pose tvd c3d amc Animated 60 Feedback 19 limping, hurt right leg tvd c3d amc Animated 60 Feedback 20 limping, hurt right leg tvd c3d amc Animated 60 Feedback 21 stretching tvd c3d amc Animated 60 Feedback 22 limping, hurt right leg tvd c3d amc Animated 60 Feedback 23 limping, hurt right leg tvd c3d amc Animated 60 Feedback 24 limping, hurt right leg tvd c3d amc Animated 60 Feedback 25 careful walk and search tvd c3d amc Animated 60 Feedback 26 careful walk and search tvd c3d amc Animated 60 Feedback 27 careful walk and search tvd c3d amc Animated 60 Feedback 28 careful walk tvd c3d amc Animated 60 Feedback 29 creeping walk tvd c3d amc Animated 60 Feedback 30 creeping walk tvd c3d amc Animated 60 Feedback 31 silent walk tvd c3d amc Animated 60 Feedback 32 creeping walk tvd c3d amc Animated 60 Feedback 33 creeping with limp tvd c3d amc Animated 60 Feedback 34 creep and pause, repeat tvd c3d amc Animated 60 Feedback 
+== subject 79
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+== subject 80
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+== subject 82
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+			 Subject #82 (jumping; pushing; emotional walks) file index 
+		 1 Static pose tvd c3d amc Animated 120 Feedback 2 Jump off ledge tvd c3d amc Animated 120 Feedback 3 Jump off ledge tvd c3d amc Animated 120 Feedback 4 Jump off ledge tvd c3d amc Animated 120 Feedback 5 sitting on ground relaxing tvd c3d amc Animated 120 Feedback 6 Pushing on heavy object tvd c3d amc Animated 120 Feedback 7 Pushing on heavy object tvd c3d amc Animated 120 Feedback 8 stand still; casual walk forward tvd c3d amc Animated 120 Feedback 9 confident walk forward tvd c3d amc Animated 120 Feedback 10 sad walk forward tvd c3d amc Animated 120 Feedback 11 normal walk forward tvd c3d amc Animated 120 Feedback 12 happy or fast walk forward tvd c3d amc Animated 120 Feedback 13 normal walk forward tvd c3d amc Animated 120 Feedback 14 walk forward and slow down tvd c3d amc Animated 120 Feedback 15 walk forward and turn sideways tvd c3d amc Animated 120 Feedback 16 bang on high object tvd c3d amc Animated 120 Feedback 17 bang on high object tvd c3d amc Animated 120 Feedback 18 static pose tvd c3d amc Animated 120 Feedback 
+== subject 85
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+			 Subject #85 (jumps; flips; breakdance) file index 
+		 1 JumpTwist
+ tvd c3d amc Animated 120 Feedback 2 JumpTwist
+== subject 86
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+		 1 jumps kicks and punches c3d amc Animated 120 Feedback 2 walk, squats, run, stretch, jumps, punches, and drinking c3d amc Animated 120 Feedback 3 walking, running, jumping, kicking, and stretching c3d amc Animated 120 Feedback 4 walking, stretching, punching, chopping, and drinking c3d amc Animated 120 Feedback 5 walking, jumping, jumping jacks, jumping on one foot, punching, chopping, c3d amc Animated 120 Feedback 6 walking, running, kicking, punching, knee kicking, and stretching c3d amc Animated 120 Feedback 7 walking, swinging arms, stretching, jumping on one leg, and jumping c3d amc Animated 120 Feedback 8 walking, squats, stretching, kicking, and punching c3d amc Animated 120 Feedback 9 walking, sitting, looking, stand up c3d amc Animated 120 Feedback 10 walk around, sit, stand up, and running c3d amc Animated 120 Feedback 11 walking, stretching, walking and turning c3d amc Animated 120 Feedback 12 walking, dragging, sweeping, dustpan, wipe window, and wipe mirror c3d amc Animated 120 Feedback 13 walking around, walk up ladder, step down ladder c3d amc Animated 120 Feedback 14 bouncing basketball, shooting basketball, dribble basketball, two handed dribble c3d amc Animated 120 Feedback 15 walking, sitting, hand motions c3d amc Animated 120 Feedback 
+== subject 87
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+		 1 Jump with kick and spin tvd c3d amc Animated 60 Feedback 2 T-Pose tvd c3d amc Animated 60 Feedback 3 Backflip tvd c3d amc Animated 60 Feedback 4 backflip tvd c3d amc Animated 60 Feedback 5 cartwheels tvd c3d amc Animated 60 Feedback 
+== subject 88
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+		 1 backflip tvd c3d amc mpg Animated 60 Feedback 2 backflips, jump onto platform, handstands, vertical pushups tvd c3d amc mpg Animated 60 Feedback 3 motorcycle pose tvd c3d amc mpg Animated 60 Feedback 4 stretches, cartwheels, flips, spin kicks, spins, and fall tvd c3d amc mpg Animated 60 Feedback 5 cartwheel into backflip tvd c3d amc Animated 60 Feedback 6 jump and spin kick tvd c3d amc mpg Animated 60 Feedback 7 cartwheel tvd c3d amc mpg Animated 60 Feedback 8 crouch and flip backward on hands tvd c3d amc mpg Animated 60 Feedback 9 stretch and cartwheel tvd c3d amc mpg Animated 60 Feedback 10 stretch and spin tvd c3d amc mpg Animated 60 Feedback 11 stretches and jumps tvd c3d amc mpg Animated 60 Feedback 
+== subject 89
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+== subject 94
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+== subject 102
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+		 1 RightWideTurn tvd c3d amc 120 Feedback 2 LeftWideTurn tvd c3d amc 120 Feedback 3 SuperTightLeft tvd c3d amc 120 Feedback 4 SuperTightRight tvd c3d amc 120 Feedback 5 RunningStraight tvd c3d amc 120 Feedback 6 RunningWideRight tvd c3d amc 120 Feedback 7 RunningWideLeft tvd c3d amc 120 Feedback 8 RunningTighterRight tvd c3d amc 120 Feedback 9 calibration
+ tvd c3d amc 120 Feedback 10 RunningNoBall tvd c3d amc 120 Feedback 11 OffensiveMoveSpinLeft tvd c3d amc 120 Feedback 12 OffensiveMoveSpinLeft tvd c3d amc 120 Feedback 13 OffensiveMoveGoRight tvd c3d amc 120 Feedback 14 OffensiveMoveGoLeft tvd c3d amc 120 Feedback 15 OffensiveMoveSpinRight tvd c3d amc 120 Feedback 16 WalkEvasiveLeft tvd c3d amc 120 Feedback 17 WalkEvasiveRight tvd c3d amc 120 Feedback 18 FeintLeftMoveRight tvd c3d amc 120 Feedback 19 FeintRightMoveLeft tvd c3d amc 120 Feedback 20 FakeShotBreakRight tvd c3d amc 120 Feedback 21 FakeShotBreakLeft tvd c3d amc 120 Feedback 22 DefensiveStraightNoStop tvd c3d amc 120 Feedback 23 DefensiveStraightWithStop tvd c3d amc 120 Feedback 24 DefensiveRightStopToStop tvd c3d amc 120 Feedback 25 DefensiveLeftStopToStop tvd c3d amc 120 Feedback 26 DefensiveMoveZigZag tvd c3d amc 120 Feedback 27 DefensiveMoveSideToSide tvd c3d amc 120 Feedback 28 DefensiveMoveSideToSide tvd c3d amc 120 Feedback 29 Pivoting tvd c3d amc 120 Feedback 30 SraightDriveFromStop tvd c3d amc 120 Feedback 31 RightDrive (left then right) tvd c3d amc 120 Feedback 32 LeftDrive (right then left) tvd c3d amc 120 Feedback 33 RightTightTurn tvd c3d amc 120 Feedback 
+== subject 103
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+ tvd c3d amc Animated 120 Feedback 7 Casual Walk
+== subject 104
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+ tvd c3d amc Animated 120 Feedback 2 neutral Male walk, exact footfalls
+ tvd c3d amc Animated 120 Feedback 3 Frankenstein male walk, exact footfalls
+ tvd c3d amc Animated 120 Feedback 9 JogStop
+ tvd c3d amc Animated 120 Feedback 10 JogStop
+ tvd c3d amc Animated 120 Feedback 11 HappyGoLuckWalk
+ tvd c3d amc Animated 120 Feedback 12 ExcitedWalk
+ tvd c3d amc Animated 120 Feedback 13 StumbleWalk
+ tvd c3d amc Animated 120 Feedback 14 HappyStartWalk
+ tvd c3d amc Animated 120 Feedback 16 SpasticWalk
+ tvd c3d amc Animated 120 Feedback 17 SpasticStop
+ tvd c3d amc Animated 120 Feedback 18 SpasticStop
+ tvd c3d amc Animated 120 Feedback 19 CasualWalk
+ tvd c3d amc Animated 120 Feedback 22 RegularWalk8
+ tvd c3d amc Animated 120 Feedback 27 RegularWalkRightAngleTurns
+ tvd c3d amc Animated 120 Feedback 28 SternWalk
+ tvd c3d amc Animated 120 Feedback 29 SternWalk
+ tvd c3d amc Animated 120 Feedback 30 SternWalk8
+ tvd c3d amc Animated 120 Feedback 32 SternWalkRightAngleTurns
+ tvd c3d amc Animated 120 Feedback 35 SlowWalk
+ tvd c3d amc Animated 120 Feedback 36 SlowWalk8
+ tvd c3d amc Animated 120 Feedback 37 RunThrough
+ tvd c3d amc Animated 120 Feedback 39 SlowWalkRightAngleTurns
+ tvd c3d amc Animated 120 Feedback 41 ZombieWalk
+ tvd c3d amc Animated 120 Feedback 42 ZombieWalk8
+ tvd c3d amc Animated 120 Feedback 43 ZombieWalkRightAngleTurns
+ tvd c3d amc Animated 120 Feedback 44 AttitudeWalk
+ tvd c3d amc Animated 120 Feedback 45 AttitudeWalk8
+ tvd c3d amc Animated 120 Feedback 46 AttitudeWalkRightAngleTurns
+ tvd c3d amc Animated 120 Feedback 48 RunThrough
+== subject 105
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+		 1 WalkDigital8
+ tvd c3d amc Animated 120 Feedback 2 WalkStraight
+ tvd c3d amc Animated 120 Feedback 3 Walk8
+ tvd c3d amc Animated 120 Feedback 5 mummyWalk
+ tvd c3d amc Animated 120 Feedback 9 DrunkWalk
+ tvd c3d amc Animated 120 Feedback 10 SlowWalk
+ tvd c3d amc Animated 120 Feedback 11 LavishWalk
+ tvd c3d amc Animated 120 Feedback 12 TooCoolWalk
+ tvd c3d amc Animated 120 Feedback 13 SadWalk
+ tvd c3d amc Animated 120 Feedback 14 DepressedWalk
+ tvd c3d amc Animated 120 Feedback 15 ClumsyWalk
+ tvd c3d amc Animated 120 Feedback 16 Limp
+ tvd c3d amc Animated 120 Feedback 17 QuickWalk
+ tvd c3d amc Animated 120 Feedback 18 CarefulWalk LookingAround
+ tvd c3d amc Animated 120 Feedback 20 ShyWalk
+ tvd c3d amc Animated 120 Feedback 21 acheyWalk
+ tvd c3d amc Animated 120 Feedback 22 CasualQuickWalk
+ tvd c3d amc Animated 120 Feedback 23 CoolWalk
+ tvd c3d amc Animated 120 Feedback 24 HurtLegWalk
+ tvd c3d amc Animated 120 Feedback 25 DragBadLegWalk
+ tvd c3d amc Animated 120 Feedback 26 HurtStomachWalk
+ tvd c3d amc Animated 120 Feedback 27 SlowWalk
+ tvd c3d amc Animated 120 Feedback 28 GhettoWalk
+ tvd c3d amc Animated 120 Feedback 29 NormalWalk
+ tvd c3d amc Animated 120 Feedback 30 SexyWalk
+ tvd c3d amc Animated 120 Feedback 31 NormalWalk
+ tvd c3d amc Animated 120 Feedback 32 ScaredWalk
+ tvd c3d amc Animated 120 Feedback 33 MachoWalk
+ tvd c3d amc Animated 120 Feedback 34 NormalWalk
+== subject 106
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+== subject 111
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+		 1 Walk backwards c3d amc Animated 120 Feedback 2 Bow c3d amc Animated 120 Feedback 3 Crawling c3d amc Animated 120 Feedback 4 Curtsey c3d amc Animated 120 Feedback 5 Dance c3d amc Animated 120 Feedback 6 Get up from floor c3d amc Animated 120 Feedback 7 Get up from floor c3d amc Animated 120 Feedback 8 Get up from floor c3d amc Animated 120 Feedback 9 Get up from chair c3d amc Animated 120 Feedback 10 get up from chair c3d amc Animated 120 Feedback 11 get up from chair c3d amc Animated 120 Feedback 12 Lay down c3d amc Animated 120 Feedback 13 March c3d amc Animated 120 Feedback 14 Mope c3d amc Animated 120 Feedback 15 Motorcycle c3d amc Animated 120 Feedback 16 Peekaboo c3d amc Animated 120 Feedback 17 Pick up c3d amc Animated 120 Feedback 18 Pick up c3d amc Animated 120 Feedback 19 Punch Kick c3d amc Animated 120 Feedback 20 Ring around the rosie c3d amc Animated 120 Feedback 21 Roll over c3d amc Animated 120 Feedback 22 Range of motion c3d amc Animated 120 Feedback 23 Run c3d amc Animated 120 Feedback 24 Run c3d amc Animated 120 Feedback 25 Shrug c3d amc Animated 120 Feedback 26 Walk sideways c3d amc Animated 120 Feedback 27 Walking up stairs c3d amc Animated 120 Feedback 28 Standing still c3d amc Animated 120 Feedback 29 Stepping over c3d amc Animated 120 Feedback 30 Stepping over c3d amc Animated 120 Feedback 31 Stepping up / stepping down c3d amc Animated 120 Feedback 32 Stretch and yawn c3d amc Animated 120 Feedback 33 Throwing c3d amc Animated 120 Feedback 34 Walk c3d amc Animated 120 Feedback 35 Walk c3d amc Animated 120 Feedback 36 Walk and carry c3d amc Animated 120 Feedback 37 Wave c3d amc Animated 120 Feedback 38 Yoga c3d amc Animated 120 Feedback 39 Yoga c3d amc Animated 120 Feedback 40 Yoga c3d amc Animated 120 Feedback 41 Yoga c3d amc Animated 120 Feedback 
+== subject 113
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+		 1 Walk backwards c3d amc Animated 120 Feedback 2 Bow c3d amc Animated 120 Feedback 3 Curtsey c3d amc Animated 120 Feedback 4 Dance c3d amc Animated 120 Feedback 5 Walk digital 8 c3d amc Animated 120 Feedback 6 Walk figure 8 c3d amc Animated 120 Feedback 7 Run c3d amc Animated 120 Feedback 8 Lay down and get up c3d amc Animated 120 Feedback 9 March c3d amc Animated 120 Feedback 10 Walk, mope around c3d amc Animated 120 Feedback 11 Motorcycle c3d amc Animated 120 Feedback 12 Peekaboo c3d amc Animated 120 Feedback 13 Punch and kick c3d amc Animated 120 Feedback 14 Ring around the rosie c3d amc Animated 120 Feedback 15 Sit in chair and get up c3d amc Animated 120 Feedback 16 Shrug c3d amc Animated 120 Feedback 17 Walk sideway c3d amc Animated 120 Feedback 18 Walk sideways c3d amc Animated 120 Feedback 19 Walking up and down stairs c3d amc Animated 120 Feedback 20 Walk up and down stairs c3d amc Animated 120 Feedback 21 Standing Still c3d amc Animated 120 Feedback 22 Step over c3d amc Animated 120 Feedback 23 Stretch and yawn c3d amc Animated 120 Feedback 24 Throw c3d amc Animated 120 Feedback 25 Walk c3d amc Animated 120 Feedback 26 Walk and carry c3d amc Animated 120 Feedback 27 Wave c3d amc Animated 120 Feedback 28 Yoga c3d amc Animated 120 Feedback 29 Yoga c3d amc Animated 120 Feedback 
+== subject 114
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+		 1 Motorcycle c3d amc Animated 120 Feedback 2 Getting up from laying down c3d amc Animated 120 Feedback 3 Range of motion c3d amc Animated 120 Feedback 4 Getting up from chair c3d amc Animated 120 Feedback 5 Sitting in chair c3d amc Animated 120 Feedback 6 Getting up from chair c3d amc Animated 120 Feedback 7 Walking up and down stairs c3d amc Animated 120 Feedback 8 Walking up and down stairs c3d amc Animated 120 Feedback 9 Walking up and down stairs c3d amc Animated 120 Feedback 10 Stretching c3d amc Animated 120 Feedback 11 Laying down and getting up c3d amc Animated 120 Feedback 12 Stretching c3d amc Animated 120 Feedback 13 Walk c3d amc Animated 120 Feedback 14 Walk c3d amc Animated 120 Feedback 15 Walk c3d amc Animated 120 Feedback 16 Sit down and stretch c3d amc Animated 120 Feedback 
+== subject 118
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+			 Subject #118 (Jumping) file index 
+		 1 Jump c3d amc Animated 120 Feedback 2 Jump c3d amc Animated 120 Feedback 3 Jump c3d amc Animated 120 Feedback 4 Jump c3d amc Animated 120 Feedback 5 Jump c3d amc Animated 120 Feedback 6 Jump c3d amc Animated 120 Feedback 7 Jump c3d amc Animated 120 Feedback 8 Jump c3d amc Animated 120 Feedback 9 Jump c3d amc Animated 120 Feedback 10 Jump c3d amc Animated 120 Feedback 11 Jump c3d amc Animated 120 Feedback 12 Jump c3d amc Animated 120 Feedback 13 Jump c3d amc Animated 120 Feedback 14 Jump c3d amc Animated 120 Feedback 15 Jump c3d amc Animated 120 Feedback 16 Jump c3d amc Animated 120 Feedback 17 Jump c3d amc Animated 120 Feedback 18 Jump c3d amc Animated 120 Feedback 19 Jump c3d amc Animated 120 Feedback 20 Jump c3d amc Animated 120 Feedback 21 Jump c3d amc Animated 120 Feedback 22 Jump c3d amc Animated 120 Feedback 23 Jump c3d amc Animated 120 Feedback 24 Jump c3d amc Animated 120 Feedback 25 Jump c3d amc Animated 120 Feedback 26 Jump c3d amc Animated 120 Feedback 27 Jump c3d amc Animated 120 Feedback 28 Jump c3d amc Animated 120 Feedback 29 Jump c3d amc Animated 120 Feedback 30 Jump c3d amc Animated 120 Feedback 31 Motorcycle c3d amc Animated 120 Feedback 32 Range of motion c3d amc Animated 120 Feedback 
+== subject 120
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+			 Subject #120 (Various Style Walks) file index 
+		 1 Alien Turn c3d amc Animated 120 Feedback 2 Gorilla c3d amc Animated 120 Feedback 3 Mickey cast spell c3d amc Animated 120 Feedback 4 Mickey Conducting c3d amc Animated 120 Feedback 5 Mickey Dance c3d amc Animated 120 Feedback 6 Mickey Dance c3d amc Animated 120 Feedback 7 Mickey Dance c3d amc Animated 120 Feedback 8 Mickey sneaky walk c3d amc Animated 120 Feedback 9 Mickey sneaking walk c3d amc Animated 120 Feedback 10 Mickey sneaking walk c3d amc Animated 120 Feedback 11 Mickey sneaking walk c3d amc Animated 120 Feedback 12 Mickey sneaking walk c3d amc Animated 120 Feedback 13 Mickey sneaking walk c3d amc Animated 120 Feedback 14 Mickey sneaking walk c3d amc Animated 120 Feedback 15 Mickey Surprised c3d amc Animated 120 Feedback 16 Mickey Surprised c3d amc Animated 120 Feedback 17 Mickey Walk c3d amc Animated 120 Feedback 18 Mickey Walk c3d amc Animated 120 Feedback 19 Walk slow c3d amc Animated 120 Feedback 20 Walk c3d amc Animated 120 Feedback 21 Robot c3d amc Animated 120 Feedback 22 Zombie c3d amc Animated 120 Feedback 
+== subject 124
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+		 1 Baseball Pitch c3d amc Animated 120 Feedback 2 Baseball Pitch c3d amc Animated 120 Feedback 3 Basketball Shoot c3d amc Animated 120 Feedback 4 Basketball Free Throw c3d amc Animated 120 Feedback 5 Basketball Jump Shot c3d amc Animated 120 Feedback 6 Basketball Lay Up c3d amc Animated 120 Feedback 7 Baseball Swing c3d amc Animated 120 Feedback 8 Baseball Bunt c3d amc Animated 120 Feedback 9 Frisbee c3d amc Animated 120 Feedback 10 Motorcycle c3d amc Animated 120 Feedback 11 2 Foot Jump c3d amc Animated 120 Feedback 12 Underhand Toss c3d amc Animated 120 Feedback 13 Underhand Fast Pitch c3d amc Animated 120 Feedback 
+== subject 126
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+== subject 127
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+			 Subject #127 (Action Adventure Obstacles, running, jumping, ducking, rolling) file index 
+		 1 Motorcycle c3d amc Animated 120 Feedback 2 Range of Motion c3d amc Animated 120 Feedback 3 Run c3d amc Animated 120 Feedback 4 Walk to Run c3d amc Animated 120 Feedback 5 Run to Quick Stop c3d amc Animated 120 Feedback 6 Run c3d amc Animated 120 Feedback 7 Run c3d amc Animated 120 Feedback 8 Run c3d amc Animated 120 Feedback 9 Run Right c3d amc Animated 120 Feedback 10 Run Right c3d amc Animated 120 Feedback 11 Run Left c3d amc Animated 120 Feedback 12 Run Left c3d amc Animated 120 Feedback 13 Run Side Step Left c3d amc Animated 120 Feedback 14 Run Side Step Right c3d amc Animated 120 Feedback 15 Run Turn Left c3d amc Animated 120 Feedback 16 Run Turn Right c3d amc Animated 120 Feedback 17 Run Stop Run c3d amc Animated 120 Feedback 18 Run Stop Run c3d amc Animated 120 Feedback 19 Run Quick Stop Run c3d amc Animated 120 Feedback 20 Run Quick Stop Run c3d amc Animated 120 Feedback 21 Run Jump Stop Run c3d amc Animated 120 Feedback 22 Run Jump Stop Run c3d amc Animated 120 Feedback 23 Run Dive Over Roll Run c3d amc Animated 120 Feedback 24 Run Dive Over Roll Run c3d amc Animated 120 Feedback 25 Run Jump Over c3d amc Animated 120 Feedback 26 Run Jump Over c3d amc Animated 120 Feedback 27 Run Jump Over c3d amc Animated 120 Feedback 28 Run Jump Over c3d amc Animated 120 Feedback 29 Run Duck Underneath c3d amc Animated 120 Feedback 30 Run Duck Underneath c3d amc Animated 120 Feedback 31 Run Duck Underneath c3d amc Animated 120 Feedback 32 Run Duck Underneath c3d amc Animated 120 Feedback 33 Run Over c3d amc Animated 120 Feedback 34 Run Over c3d amc Animated 120 Feedback 35 Run Over c3d amc Animated 120 Feedback 36 Run Over c3d amc Animated 120 Feedback 37 Run Duck Underneath c3d amc Animated 120 Feedback 38 Run Duck Underneath c3d amc Animated 120 Feedback 
+== subject 132
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+			 Subject #132 (Varying Weird Walks) file index 
+		 1 Walk With Arms Out, balancing c3d amc Animated 120 Feedback 2 Walk With Arms Out, balancing c3d amc Animated 120 Feedback 3 Walk With Arms Out, balancing c3d amc Animated 120 Feedback 4 Walk With Arms Out, balancing c3d amc Animated 120 Feedback 5 Walk With Arms Out, balancing c3d amc Animated 120 Feedback 6 Walk With Arms Out, balancing c3d amc Animated 120 Feedback 7 Walk With Arms Out, balancing c3d amc Animated 120 Feedback 8 Walk With Arms Out, balancing c3d amc Animated 120 Feedback 9 Walk With Arms Out, balancing c3d amc Animated 120 Feedback 10 Walk With Arms Out, balancing c3d amc Animated 120 Feedback 11 Walk With Arms Out, balancing c3d amc Animated 120 Feedback 12 Walk With Arms Out, balancing c3d amc Animated 120 Feedback 13 Walk Backwards c3d amc Animated 120 Feedback 14 Walk Duck Footed c3d amc Animated 120 Feedback 15 Walk With Knees Bent c3d amc Animated 120 Feedback 16 Walk Crossover c3d amc Animated 120 Feedback 17 Walk Fast c3d amc Animated 120 Feedback 18 Walk Fast c3d amc Animated 120 Feedback 19 Walk Fast c3d amc Animated 120 Feedback 20 Walk Fast c3d amc Animated 120 Feedback 21 Walk Fast c3d amc Animated 120 Feedback 22 Walk Fast c3d amc Animated 120 Feedback 23 Hop on left foot c3d amc Animated 120 Feedback 24 Hop on left foot c3d amc Animated 120 Feedback 25 Hop on left foot c3d amc Animated 120 Feedback 26 Hop on left foot c3d amc Animated 120 Feedback 27 Hop on left foot c3d amc Animated 120 Feedback 28 Hop on left foot c3d amc Animated 120 Feedback 29 Bouncy Walk c3d amc Animated 120 Feedback 30 Bouncy Walk c3d amc Animated 120 Feedback 31 Bouncy Walk c3d amc Animated 120 Feedback 32 Bouncy Walk c3d amc Animated 120 Feedback 33 Bouncy Walk c3d amc Animated 120 Feedback 34 Bouncy Walk c3d amc Animated 120 Feedback 35 Walk Leaning To The Right c3d amc Animated 120 Feedback 36 Walk Leaning To The Right c3d amc Animated 120 Feedback 37 Marching c3d amc Animated 120 Feedback 38 Motorcycle c3d amc Animated 120 Feedback 39 Pigeon Toed Walking c3d amc Animated 120 Feedback 40 Walk With Stiff Arms c3d amc Animated 120 Feedback 41 Walk With Stiff Arms c3d amc Animated 120 Feedback 42 Walk Swinging Shoulders c3d amc Animated 120 Feedback 43 Walk Swinging Shoulders c3d amc Animated 120 Feedback 44 Walk Swinging Shoulders c3d amc Animated 120 Feedback 45 Walk Slow c3d amc Animated 120 Feedback 46 Walk Slow c3d amc Animated 120 Feedback 47 Walk Slow c3d amc Animated 120 Feedback 48 Walk Slow c3d amc Animated 120 Feedback 49 Walk Slow c3d amc Animated 120 Feedback 50 Walk Slow c3d amc Animated 120 Feedback 51 Tpose c3d amc Animated 120 Feedback 52 Range of Motion c3d amc Animated 120 Feedback 53 Walk With Legs Apart c3d amc Animated 120 Feedback 54 Walk With Wild Arms c3d amc Animated 120 Feedback 55 Walk With Wild Legs c3d amc Animated 120 Feedback 56 Walk With Wild Legs c3d amc Animated 120 Feedback 
+== subject 135
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+			 Subject #135 (Martial Arts Walks) file index 
+== subject 136
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+			 Subject #136 (Weird Walks) file index 
+		 1 Walk Bent Forward c3d amc Animated 120 Feedback 2 Walk Bent Forward c3d amc Animated 120 Feedback 3 Walk Backwards Bent Forward c3d amc Animated 120 Feedback 4 Walk Backwards Bent Forward c3d amc Animated 120 Feedback 5 Walk on Toes Bent Forward c3d amc Animated 120 Feedback 6 Walk on Toes Bent Forward c3d amc Animated 120 Feedback 7 Walk Backward on Toes Bent Forward c3d amc Animated 120 Feedback 8 Walk Backward on Toes Bent Forward c3d amc Animated 120 Feedback 9 Walk Crouched c3d amc Animated 120 Feedback 10 Walk Crouched c3d amc Animated 120 Feedback 11 Walk Backwards Crouched c3d amc Animated 120 Feedback 12 Walk Backwards Crouched c3d amc Animated 120 Feedback 13 Walk on Toes Crouched c3d amc Animated 120 Feedback 14 Walk on Toes Crouched c3d amc Animated 120 Feedback 15 Walk Backwards on Toes Crouched c3d amc Animated 120 Feedback 16 Walk Backwards on Toes Crouched c3d amc Animated 120 Feedback 17 Flamingo, lift legs high c3d amc Animated 120 Feedback 18 Flamingo, lift legs high c3d amc Animated 120 Feedback 19 Motorcycle amc Animated 60 Feedback 20 Normal Walk c3d amc Animated 120 Feedback 21 Normal Walk c3d amc Animated 120 Feedback 22 Normal Walk c3d amc Animated 120 Feedback 23 Normal Walk c3d amc Animated 120 Feedback 24 Normal Walk c3d amc Animated 120 Feedback 25 Normal Walk Backwards c3d amc Animated 120 Feedback 26 Normal Walk Backwards c3d amc Animated 120 Feedback 27 Walk on Toes c3d amc Animated 120 Feedback 28 Walk on Toes c3d amc Animated 120 Feedback 29 Walk Backwards on Toes c3d amc Animated 120 Feedback 30 Walk Backwards on Toes c3d amc Animated 120 Feedback 31 Quail, quick little steps c3d amc Animated 120 Feedback 32 Quail, quick little steps c3d amc Animated 120 Feedback 33 Range of Motion c3d amc Animated 120 Feedback 
+== subject 137
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+		 1 Cat Coffee Mug c3d amc Animated 120 Feedback 2 Cat Pick Up c3d amc Animated 120 Feedback 3 Cat Wait c3d amc Animated 120 Feedback 4 Cat Walk c3d amc Animated 120 Feedback 5 Chicken Coffee Mug c3d amc Animated 120 Feedback 6 Chicken Pick Up c3d amc Animated 120 Feedback 7 Chicken Wait c3d amc Animated 120 Feedback 8 Chicken Walk c3d amc Animated 120 Feedback 9 Dinosaur Coffee Mug c3d amc Animated 120 Feedback 10 Dinosaur Pick Up c3d amc Animated 120 Feedback 11 Dinosaur Wait c3d amc Animated 120 Feedback 12 Dinosaur Walk c3d amc Animated 120 Feedback 13 Drunk Coffee Mug c3d amc Animated 120 Feedback 14 Drunk Pick Up c3d amc Animated 120 Feedback 15 Drunk Wait c3d amc Animated 120 Feedback 16 Drunk Walk c3d amc Animated 120 Feedback 17 Gangly Teen Coffee Mug c3d amc Animated 120 Feedback 18 Gangly Teen Pick Up c3d amc Animated 120 Feedback 19 Gangly Teen Wait c3d amc Animated 120 Feedback 20 Gangly Teen Walk c3d amc Animated 120 Feedback 21 Graceful Lady Coffee Mug c3d amc Animated 120 Feedback 22 Graceful Lady Pick Up c3d amc Animated 120 Feedback 23 Graceful Lady Wait c3d amc Animated 120 Feedback 24 Graceful Lady Walk c3d amc Animated 120 Feedback 25 Motorcycle c3d amc Animated 120 Feedback 26 Normal Coffee Mug c3d amc Animated 120 Feedback 27 Normal Pick Up c3d amc Animated 120 Feedback 28 Normal Wait c3d amc Animated 120 Feedback 29 Normal Walk c3d amc Animated 120 Feedback 30 Old Man Coffee Mug c3d amc Animated 120 Feedback 31 Old Man Pick Up c3d amc Animated 120 Feedback 32 Old Man Wait c3d amc Animated 120 Feedback 33 Old Man Walk c3d amc Animated 120 Feedback 34 Range of Motion c3d amc Animated 120 Feedback 35 Sexy Lady Coffee Mug c3d amc Animated 120 Feedback 36 Sexy Lady Pick Up c3d amc Animated 120 Feedback 37 Sexy Lady Wait c3d amc Animated 120 Feedback 38 Sexy Lady Walk c3d amc Animated 120 Feedback 39 Strong Man Coffee Mug c3d amc Animated 120 Feedback 40 Strong Man Pick Up c3d amc Animated 120 Feedback 41 Strong Man Wait c3d amc Animated 120 Feedback 42 Strong Man Walk c3d amc Animated 120 Feedback 
+== subject 138
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+			 Subject #138 (Marching, Walking and Talking) file index 
+== subject 140
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+== subject 141
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+		 1 Run tvd c3d amc Animated 120 Feedback 2 Run tvd c3d amc Animated 120 Feedback 3 Run tvd c3d amc Animated 120 Feedback 4 Jump Distances tvd c3d amc Animated 120 Feedback 5 Jump Sideways tvd c3d amc Animated 120 Feedback 6 Jump Twist tvd c3d amc Animated 120 Feedback 7 Walk Up and Over tvd c3d amc Animated 120 Feedback 8 Steop On Walk Down tvd c3d amc Animated 120 Feedback 9 Step Over tvd c3d amc Animated 120 Feedback 10 Toss and Catch tvd c3d amc Animated 120 Feedback 11 Throw and Catch tvd c3d amc Animated 120 Feedback 12 Dance, Twist tvd c3d amc Animated 120 Feedback 13 Stretch and Yawn tvd c3d amc Animated 120 Feedback 14 Punch and Kick tvd c3d amc Animated 120 Feedback 15 Range of Motion tvd c3d amc Animated 120 Feedback 16 Wave Hello tvd c3d amc Animated 120 Feedback 17 Sit on Stool tvd c3d amc Animated 120 Feedback 18 Peek a Boo tvd c3d amc Animated 120 Feedback 19 Walk tvd c3d amc Animated 120 Feedback 20 Waiting tvd c3d amc Animated 120 Feedback 21 Shrug tvd c3d amc Animated 120 Feedback 22 High Five tvd c3d amc Animated 120 Feedback 23 Shake Hands tvd c3d amc Animated 120 Feedback 24 Around the world High Five Low tvd c3d amc Animated 120 Feedback 25 Walk tvd c3d amc Animated 120 Feedback 26 Curtsey tvd c3d amc Animated 120 Feedback 27 Mope tvd c3d amc Animated 120 Feedback 28 Slap Hands, Throw it Back tvd c3d amc Animated 120 Feedback 29 Random Walk tvd c3d amc Animated 120 Feedback 30 Random Walk tvd c3d amc Animated 120 Feedback 31 Walk Backwards tvd c3d amc Animated 120 Feedback 32 Walk Sideways, Cross Legs tvd c3d amc Animated 120 Feedback 33 Walk Sideways, Foot to Foot tvd c3d amc Animated 120 Feedback 34 Run tvd c3d amc Animated 120 Feedback 
+== subject 142
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+			 Subject #142 (Stylized Walks) file index 
+		 1 Childish c3d amc Animated 120 Feedback 2 Clumsy c3d amc Animated 120 Feedback 3 Clumsy c3d amc Animated 120 Feedback 4 Cool c3d amc Animated 120 Feedback 5 Depressed c3d amc Animated 120 Feedback 6 Elated c3d amc Animated 120 Feedback 7 Elderlyman c3d amc Animated 120 Feedback 8 Happy c3d amc Animated 120 Feedback 9 Joy c3d amc Animated 120 Feedback 10 Lavish c3d amc Animated 120 Feedback 11 Marching c3d amc Animated 120 Feedback 12 Painfulleftknee c3d amc Animated 120 Feedback 13 Relaxed c3d amc Animated 120 Feedback 14 Rushed c3d amc Animated 120 Feedback 15 Sad c3d amc Animated 120 Feedback 16 Scared c3d amc Animated 120 Feedback 17 Scared c3d amc Animated 120 Feedback 18 Sexy c3d amc Animated 120 Feedback 19 Shy c3d amc Animated 120 Feedback 20 Singing in the rain jump c3d amc Animated 120 Feedback 21 Singing in the rain jump c3d amc Animated 120 Feedback 22 Sneaky c3d amc Animated 120 Feedback 
+== subject 144
+								&nbsp;(e.g. 41)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; (e.g. run) 
+		 1 Cartwheels c3d amc 120 Feedback 2 Cartwheels001 c3d amc 120 Feedback 3 Figure8s c3d amc 120 Feedback 4 Figure8s001 c3d amc 120 Feedback 5 Front_Kicking c3d amc 120 Feedback 6 Front_Kicking001 c3d amc 120 Feedback 7 Left_Blocks c3d amc 120 Feedback 8 Left_Blocks001 c3d amc 120 Feedback 9 Left_Front_Kicking c3d amc 120 Feedback 10 Left_Front_Kicking001 c3d amc 120 Feedback 11 Left_Lunges c3d amc 120 Feedback 12 Left_Lunges001 c3d amc 120 Feedback 13 Left_Punch_Sequence001 c3d amc 120 Feedback 14 Left_Punch_Sequence002 c3d amc 120 Feedback 15 Left_Spin_reach001 c3d amc 120 Feedback 16 Left_Spin_reach002 c3d amc 120 Feedback 17 Lunges c3d amc 120 Feedback 18 Lunges001 c3d amc 120 Feedback 19 motorcycle pose c3d amc 120 Feedback 20 Punch_Sequence c3d amc 120 Feedback 21 Punch_Sequence001 c3d amc 120 Feedback 22 Reach_Left001 c3d amc 120 Feedback 23 Reach_Left002 c3d amc 120 Feedback 24 Reach_Right c3d amc 120 Feedback 25 Reach_Right001 c3d amc 120 Feedback 26 Right_Blocks c3d amc 120 Feedback 27 Right_Blocks001 c3d amc 120 Feedback 28 Right_Spin_reach c3d amc 120 Feedback 29 Right_Spin_reach001 c3d amc 120 Feedback 30 Sun Salutation c3d amc 120 Feedback 31 Sun Salutation001 c3d amc 120 Feedback 32 Sun Salutation002 c3d amc 120 Feedback 33 Walking c3d amc 120 Feedback 34 Walking001 c3d amc 120 Feedback 
