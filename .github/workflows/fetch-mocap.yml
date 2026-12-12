@@ -1,0 +1,22 @@
+name: Fetch mocap
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar BVH de CMU (uso libre)
+        run: |
+          mkdir -p mocap
+          get() { s=$1; n=$2; for p in "data/$(printf %03d $s)/${s}_${n}.bvh" "data/$(printf %03d $s)/${s}_$(printf %02d $n).bvh"; do
+            if curl -sfL -m 60 -o mocap/${s}_${n}.bvh "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/$p"; then echo "ok $s $n $(wc -c < mocap/${s}_${n}.bvh)"; return; fi; done; echo "FALLO $s $n"; rm -f mocap/${s}_${n}.bvh; }
+          for x in "105 23" "105 33" "105 12" "105 29" "105 28" "105 22" "104 19" "104 28" "104 29" "104 22" "91 29" "91 33" "91 23" "139 28" "139 29" "139 30" "139 31" "139 32" "139 33" "139 10" "139 11" "139 9" "143 1" "143 41" "143 3" "143 2" "16 35" "16 36" "16 15" "16 5" "16 8" "35 17" "35 1" "77 14" "77 15" "77 29" "77 31" "77 10" "77 28" "82 9" "82 11" "143 5" "143 6" "16 3"; do get $x; done | tee mocap/log.txt
+          du -sh mocap
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git checkout -b mocap; git add -f mocap; git commit -qm mocap; git push -f origin mocap
