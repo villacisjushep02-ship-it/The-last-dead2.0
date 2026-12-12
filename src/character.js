@@ -176,6 +176,7 @@ function buildBody() {
   P.push(lathe([R(1.42, 0.125, 0.11, SHIRTP, 0, -0.004, 2.2), R(1.455, 0.1, 0.094, SHIRTP, 0, -0.004, 2.2), R(1.5, 0.088, 0.086, SHIRTP, 0, -0.006, 2.2), R(1.515, 0.082, 0.08, SHIRTP, 0, -0.006)], 22, rigid(I.chest), { k: 2, wr: 0.02, plaid: 1, capTop: false, capBottom: false, arc: [0.9, Math.PI * 2 - 0.9] }));
   P.push(lathe([R(1.37, 0.14, 0.125, TEE, 0, 0.004, 2.2), R(1.415, 0.105, 0.108, TEE, 0, 0.006, 2.2), R(1.45, 0.082, 0.088, TEE, 0, 0.004), R(1.478, 0.07, 0.076, TEE, 0, 0.002)], 14, rigid(I.chest), { k: 2, capBottom: false, capTop: false, arc: [-0.95, 0.95] }));
   // ===== CABEZA =====
+  const HEAD0 = P.length;
   const H = rigid(I.head);
   const HR = [
     R(1.555, 0.045, 0.05, SKIN2, 0, 0.012), R(1.58, 0.072, 0.082, SKIN2, 0, 0.014), R(1.605, 0.088, 0.098, SKIN2, 0, 0.014, 2.5), R(1.64, 0.098, 0.108, SKIN, 0, 0.01, 2.5),
@@ -204,6 +205,7 @@ function buildBody() {
   P.push(ell(0, 1.775, -0.012, 0.108, 0.088, 0.124, HAIR, hb, null, 14), ell(0, 1.8, 0.03, 0.09, 0.05, 0.09, HAIR, hb, [-0.2, 0, 0]), ell(0, 1.755, -0.075, 0.1, 0.085, 0.06, HAIR, hb),
     ell(0, 1.72, -0.09, 0.088, 0.07, 0.04, HAIR, hb), ell(0, 1.69, -0.1, 0.075, 0.05, 0.03, HAIR, hb), ell(0, 1.773, 0.08, 0.085, 0.026, 0.04, HAIR, hb, [-0.35, 0, 0]),
     ell(0.097, 1.7, 0.03, 0.01, 0.034, 0.012, STUB, hb), ell(-0.097, 1.7, 0.03, 0.01, 0.034, 0.012, STUB, hb));
+  for (let i = HEAD0; i < P.length; i++) P[i].translate(0, -0.032, 0);
   // ===== BRAZOS: hombro redondeado (deltoides), manga arremangada, antebrazo con vello, mano =====
   for (const sx of [1, -1]) {
     const S = sx > 0 ? 'L' : 'R', cx = sx * 0.265, up = I['uarm' + S], fa = I['farm' + S], hd = I['hand' + S];
