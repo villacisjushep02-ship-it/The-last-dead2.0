@@ -37,7 +37,7 @@ function samplePose(c, u, p) {
   p.hy = lerp(c.hy[i0], c.hy[i1], f); p.hx = lerp(c.hx[i0], c.hx[i1], f); p.hz = lerp(c.hz[i0], c.hz[i1], f);
 }
 function blendPose(a, b, t, d) { for (const n of MB) d.q[n].copy(a.q[n]).slerp(b.q[n], t); d.hy = lerp(a.hy, b.hy, t); d.hx = lerp(a.hx, b.hx, t); d.hz = lerp(a.hz, b.hz, t); }
-const PA = mkPose(), PB = mkPose(), QI = new THREE.Quaternion();
+const PA = mkPose(), PB = mkPose(), QI = new THREE.Quaternion(), QY = new THREE.Quaternion(), YAX = new THREE.Vector3(0, 1, 0);
 
 // ---------- Colores (lineales) ----------
 const JACKET = [0.15, 0.17, 0.1], JACKET2 = [0.2, 0.22, 0.13], JEANS = [0.07, 0.085, 0.125], JEANS_D = [0.05, 0.06, 0.09], BOOT = [0.12, 0.07, 0.04], BOOT2 = [0.16, 0.095, 0.055],
@@ -405,6 +405,7 @@ export class Survivor {
     this.aimW += ((s.aim ? 1 : 0) - this.aimW) * k(9);
     this.pitch += (s.pitch - this.pitch) * k(10);
     this.rel += (s.aimRel - this.rel) * k(10);
+    this.mvAng = (this.mvAng || 0) + (clamp(s.mvAng || 0, -1, 1) - (this.mvAng || 0)) * k(8);
     this.rec = Math.max(0, this.rec - dt * 5.5);
     const sp = this.sp, run = clamp((sp - 2.0) / 2.2, 0, 1), walk = clamp(sp / 1.0, 0, 1), cr = this.cr;
     const acc = (this.sp - this.lastSpd) / Math.max(dt, 1e-3); this.lastSpd = this.sp;
@@ -480,7 +481,8 @@ export class Survivor {
     }
     // altura de cadera: la que permite alcanzar ambos pies con la pierna casi extendida (bamboleo natural)
     const hzs = -0.1 * cr - 0.05 * landE;
-    let hyMax = 0.915 - 0.3 * cr - (0.015 + 0.025 * run) * walk;
+    let lunge = 0; if (atk && atk.type === 'swing') { const u = atk.t / atk.dur; lunge = 0.11 * Math.sin(clamp((u - 0.12) / 0.55, 0, 1) * Math.PI); } else if (atk && atk.type === 'punch') { lunge = 0.06 * Math.sin(clamp(atk.t / atk.dur, 0, 1) * Math.PI); }
+    let hyMax = 0.915 - 0.26 * cr - (0.015 + 0.025 * run) * walk;
     for (let i = 0; i < 2; i++) {
       const dz = targ[i].z - hzs, dx = targ[i].x - (i === 0 ? 1 : -1) * 0.09, yA = targ[i].y;
       hyMax = Math.min(hyMax, 0.04 + yA + Math.sqrt(Math.max(0.04, REACH * REACH - dz * dz - dx * dx)));
@@ -489,7 +491,7 @@ export class Survivor {
     const hyFinal = this.hy - 0.17 * pre - 0.3 * landE - 0.03 * brake - 0.012 * Math.sin(this.t * 1.5) * idleW;
     const hv = (hyFinal - this.prevHy) / Math.max(dt, 1e-3), ha = (hv - this.prevHv) / Math.max(dt, 1e-3); this.prevHy = hyFinal; this.prevHv = hv;
     const stanceX = Math.sin(2 * Math.PI * cL) * lerp(0.03, 0.022, run) * wk * (1 - cr * 0.4);
-    b.hips.position.set(stanceX * lw + Math.sin(this.t * 0.45) * 0.014 * idleW + PA.hx * mw, lerp(hyFinal, PA.hy - 0.03 * brake, mw), hzs + PA.hz * mw);
+    b.hips.position.set(stanceX * lw + Math.sin(this.t * 0.45) * 0.014 * idleW + PA.hx * mw, lerp(hyFinal, PA.hy - 0.03 * brake, mw), hzs + PA.hz * mw + lunge);
 
     // --- resortes secundarios (mochila, cabeza, pecho) ---
     const spring = (S, kk, dd, force) => { S.v += (-kk * S.x - dd * S.v + force) * dt; S.x += S.v * dt; S.x = clamp(S.x, -0.45, 0.45); return S.x; };
@@ -508,7 +510,7 @@ export class Survivor {
     const breath = Math.sin(this.t * 1.7) * 0.014;
     r.spine = [0.04 * lw + (0.17 * cr + run * 0.04) * lw + 0.1 * run * mw - this.pitch * 0.3 * aimP - this.rec * 0.03, -hipsYaw * 0.55 + twist * 0.35, sw * 0.03 * walk * lw];
     r.chest = [breath + 0.14 * cr * lw + 0.05 * run * mw - this.pitch * 0.7 * aimP - this.rec * 0.02 + sChest * 0.6, -hipsYaw * 0.4 + twist * 0.5, Math.sin(this.t * 0.8) * 0.01 + sw * 0.02 * walk * lw];
-    if (atk && atk.type === 'swing') { const u = atk.t / atk.dur; const yawk = u < 0.3 ? -0.6 * sm(u / 0.3) : u < 0.5 ? lerp(-0.6, 0.7, sm((u - 0.3) / 0.2)) : lerp(0.7, 0, sm((u - 0.5) / 0.5)); r.chest[1] += yawk; r.spine[0] += 0.12 * Math.sin(u * Math.PI); }
+    if (atk && atk.type === 'swing') { const u = atk.t / atk.dur; const yawk = u < 0.3 ? -0.6 * sm(u / 0.3) : u < 0.5 ? lerp(-0.6, 0.7, sm((u - 0.3) / 0.2)) : lerp(0.7, 0, sm((u - 0.5) / 0.5)); r.chest[1] += yawk; r.spine[0] += 0.2 * Math.sin(u * Math.PI); r.chest[0] += 0.08 * Math.sin(u * Math.PI); }
     if (atk && atk.type === 'punch') { const u = atk.t / atk.dur; const sgn = atk.hand ? 1 : -1; r.chest[1] += sgn * 0.3 * Math.sin(Math.min(1, u * 1.6) * Math.PI); r.spine[0] += 0.08 * Math.sin(u * Math.PI); }
     const sumX = r.hips[0] + r.spine[0] + r.chest[0], sumY = r.hips[1] + r.spine[1] + r.chest[1];
     r.neck = [-sumX * 0.45 - this.pitch * 0.1, -sumY * 0.3, 0];
@@ -534,6 +536,12 @@ export class Survivor {
     if (mw > 0.002) {
       for (const n of ['hips', 'spine', 'chest', 'neck', 'head']) { b[n].quaternion.premultiply(QI.identity().slerp(PA.q[n], mw)); }
       for (const n of ['uarmL', 'farmL', 'handL', 'uarmR', 'farmR', 'handR']) b[n].quaternion.slerp(PA.q[n], mw);
+      // desplazamiento lateral al apuntar: piernas hacia la dirección de movimiento, torso mirando al frente
+      if (Math.abs(this.mvAng) > 0.002) {
+        const psi = this.mvAng * mw;
+        b.hips.quaternion.premultiply(QY.setFromAxisAngle(YAX, psi));
+        b.spine.quaternion.premultiply(QY.setFromAxisAngle(YAX, -psi * 0.5)); b.chest.quaternion.premultiply(QY);
+      }
     }
 
     // --- piernas con IK (pies plantados en el suelo, pitch de pie con rodar talón-punta) ---
@@ -565,6 +573,8 @@ export class Survivor {
       const mv = walk * (1 - a);
       Tr[1] += Math.sin(phi * 2) * 0.012 * mv + Math.sin(this.t * 1.5) * 0.003; Tr[2] += Math.cos(phi) * 0.01 * mv;
       Er[0] += Math.sin(phi * 2) * 0.04 * mv;
+      { const sw2 = a * (1 - walk * 0.7); Tr[1] += Math.sin(this.t * 1.3) * 0.0045 * sw2; Tr[0] += Math.sin(this.t * 0.9 + 1) * 0.003 * sw2; Er[1] += Math.sin(this.t * 0.7) * 0.008 * sw2; Er[0] += Math.sin(this.t * 1.1) * 0.006 * sw2; }
+      if (atk && atk.type === 'reload') { const ru = atk.t / atk.dur, env = Math.sin(clamp((ru - 0.08) / 0.78, 0, 1) * Math.PI), tl = wid === 'rifle' ? 0.6 : 1; Er[2] += 0.5 * env * tl; Er[0] -= 0.4 * env * tl; Tr[2] -= 0.07 * env; Tr[1] += 0.04 * env; Tr[0] += 0.04 * env; }
       Tr[2] -= 0.035 * this.rec * (wid === 'rifle' ? 1.3 : 1); Tr[1] += 0.012 * this.rec; Er[0] -= 0.065 * this.rec * (wid === 'rifle' ? 1.4 : 1);
       Tr[1] -= 0.22 * (1 - vv) + 0.05 * pre + 0.05 * landE; Er[0] += 0.5 * (1 - vv); Tr[1] += 0.04 * airW; Tr[2] += 0.05 * brake;
       if (atk && atk.type === 'bolt') { const u = atk.t / atk.dur, bump = Math.sin(clamp(u, 0, 1) * Math.PI); Tr[2] -= 0.05 * bump; Er[2] += 0.7 * bump; Tr[1] -= 0.03 * bump; }
@@ -609,7 +619,10 @@ export class Survivor {
       if (atk && atk.type === 'reload') {
         const u = atk.t / atk.dur;
         const pouch = new THREE.Vector3(0.2, -0.3, 0.1), well = new THREE.Vector3(0, -0.13, wid === 'rifle' ? 0.06 : 0.0).applyQuaternion(QW).add(gripO);
-        const keys = [{ u: 0, p: TL.clone() }, { u: 0.2, p: pouch }, { u: 0.42, p: pouch.clone() }, { u: 0.6, p: well.clone().add(new THREE.Vector3(0, -0.05, 0)) }, { u: 0.8, p: well.clone() }, { u: 1, p: TL.clone() }];
+        const slF = new THREE.Vector3(0, 0.03, 0.14).applyQuaternion(QW).add(gripO), slB = new THREE.Vector3(0, 0.03, 0.04).applyQuaternion(QW).add(gripO);
+        const keys = wid === 'pistol'
+          ? [{ u: 0, p: TL.clone() }, { u: 0.2, p: pouch }, { u: 0.4, p: pouch.clone() }, { u: 0.55, p: well.clone().add(new THREE.Vector3(0, -0.05, 0)) }, { u: 0.7, p: well.clone() }, { u: 0.78, p: slF }, { u: 0.86, p: slB }, { u: 1, p: TL.clone() }]
+          : [{ u: 0, p: TL.clone() }, { u: 0.16, p: pouch }, { u: 0.3, p: pouch.clone() }, { u: 0.42, p: well.clone().add(new THREE.Vector3(0, -0.05, 0)) }, { u: 0.5, p: well.clone() }, { u: 0.58, p: pouch.clone() }, { u: 0.7, p: well.clone().add(new THREE.Vector3(0, -0.05, 0)) }, { u: 0.8, p: well.clone() }, { u: 1, p: TL.clone() }];
         let i = 0; while (i < keys.length - 2 && u > keys[i + 1].u) i++;
         const t = sm(clamp((u - keys[i].u) / (keys[i + 1].u - keys[i].u), 0, 1));
         TL.copy(keys[i].p).lerp(keys[i + 1].p, t);

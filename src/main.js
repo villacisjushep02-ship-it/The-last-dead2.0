@@ -223,17 +223,17 @@ function frame(now) {
   const mag = Math.min(1, Math.hypot(jx, jy));
   fwd.set(-Math.sin(yaw), 0, -Math.cos(yaw)); right.set(Math.cos(yaw), 0, -Math.sin(yaw));
   const pp = playerG.position;
-  let back = false, spd = 0;
+  let back = false, spd = 0, mvAng = 0;
   if (!shotFreeze) {
     if (fireHold) { if (gun && ammo[W.id] && ammo[W.id].mag <= 0 && cool <= 0) tryFire(); else tryFire(); }
     if (mag > 0.08) {
       mv.copy(fwd).multiplyScalar(jy).addScaledVector(right, jx).normalize();
       const run = !crouchOn && !aiming && (runHold || mag > 0.85);
-      spd = crouchOn ? 1.3 : aiming ? 1.35 : run ? 3.4 : 1.7 * Math.max(0.6, mag);
+      spd = crouchOn ? 0.95 : aiming ? 1.35 : run ? 3.4 : 1.7 * Math.max(0.6, mag);
       if (survivor.atk && survivor.atk.type !== 'bolt') spd *= 0.55;
       pp.addScaledVector(mv, spd * dt);
       collide(pp);
-      if (aiming) back = mv.dot(fwd) < -0.3;
+      if (aiming || (survivor.atk && (survivor.atk.type === 'swing' || survivor.atk.type === 'punch'))) { const an = angDiff(Math.atan2(mv.x, mv.z), playerG.rotation.y); back = Math.abs(an) > 1.75; mvAng = back ? angDiff(an, Math.PI) : an; }
       else targetRot = Math.atan2(mv.x, mv.z);
     }
     speedNow = spd;
@@ -246,7 +246,7 @@ function frame(now) {
     const d = angDiff(targetRot, playerG.rotation.y);
     playerG.rotation.y += d * Math.min(1, dt * (aiming ? 16 : 10));
     turnS += (angDiff(playerG.rotation.y, prevRot) / Math.max(dt, 1e-3) - turnS) * Math.min(1, dt * 10); prevRot = playerG.rotation.y;
-    survivor.update(dt, { speed: spd, crouch: crouchOn ? 1 : 0, aim: aiming, pitch, aimRel: angDiff(yaw + Math.PI, playerG.rotation.y), back, air: airborne, vy, turn: turnS });
+    survivor.update(dt, { speed: spd, crouch: crouchOn ? 1 : 0, aim: aiming, pitch, aimRel: angDiff(yaw + Math.PI, playerG.rotation.y), back, mvAng, air: airborne, vy, turn: turnS });
     if (!airborne) vy = 0;
     // retroceso de la mirada
     pitch = Math.min(0.95, pitch + recoilPitch); recoilPitch = 0;
@@ -336,7 +336,7 @@ document.addEventListener('visibilitychange', () => {
     targetRot = parseFloat(params.get('rot') ?? String(Math.PI)); playerG.rotation.y = targetRot;
     const wp = params.get('weapon') || 'pistol'; wIdx = Math.max(0, ORDER.indexOf(wp)); survivor.setWeapon(wid(), true);
     shotAnim = params.get('anim') || 'idle';
-    const aimS = params.get('aim') === '1', spdS = shotAnim === 'run' ? 4.4 : shotAnim === 'walk' ? 1.7 : 0;
+    const aimS = params.get('aim') === '1', spdS = shotAnim === 'run' ? 4.4 : shotAnim === 'walk' ? (crouchOn ? 0.95 : params.get('aim') === '1' ? 1.35 : 1.7) : 0, mvaS = parseFloat(params.get('mva') || '0');
     const secs = parseFloat(params.get('at') ?? '1.2'), step = 1 / 30;
     let sAir = false, sVy = 0, sY = 0;
     survivor.onEvent = (n) => { if (n === 'jumpgo') { sVy = 5.6; sAir = true; } };
@@ -345,7 +345,7 @@ document.addEventListener('visibilitychange', () => {
     if (shotAnim === 'reload') survivor.reload(WEAPONS[wid()].reloadT || 1.8);
     if (shotAnim === 'fire') { survivor.fire(); muzzleT = 0.05; shake.add(0.5); }
     for (let k = 0; k < Math.round(secs / step); k++) {
-      survivor.update(step, { speed: spdS, crouch: crouchOn ? 1 : 0, aim: aimS || shotAnim === 'fire', pitch, aimRel: 0, back: false, air: sAir, vy: sVy });
+      survivor.update(step, { speed: spdS, crouch: crouchOn ? 1 : 0, aim: aimS || shotAnim === 'fire', pitch, aimRel: 0, back: false, mvAng: mvaS, air: sAir, vy: sVy });
       if (sAir) { sVy -= 15 * step; sY += sVy * step; if (sY <= 0 && sVy < 0) { sY = 0; sAir = false; } } else sVy = 0;
     }
     const fl = survivor.weapon && survivor.weapon.userData.flash; if (fl) fl.visible = shotAnim === 'fire';
